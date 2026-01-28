@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batik Series – Dias Prabu</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ===== SERIES BLOCK ===== */
+
+        .series-block {
+            padding: 100px 40px;
+        }
+
+        .series-header {
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        .series-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .series-header p {
+            color: #bbb;
+            line-height: 1.7;
+        }
+
+        /* ===== HORIZONTAL SCROLL ===== */
+
+        .series-slider {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 20px;
+        }
+
+        .series-slider::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .series-slider::-webkit-scrollbar-thumb {
+            background: #333;
+        }
+
+        /* ITEM */
+
+        .series-slider img {
+            width: 260px;
+            height: 360px;
+            object-fit: cover;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            cursor: pointer;
+            transition: transform .3s ease;
+        }
+
+        .series-slider img:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== LIGHTBOX ===== */
+
+             #lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        #lightbox img {
+            max-width: 85vw;
+            max-height: 85vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+            cursor: grab;
+            transition: transform .25s ease;
+        }
+
+
+
+        .lightbox-content {
+            text-align: center;
+        }
+
+        #lightbox-caption {
+            margin-top: 16px;
+            max-width: 85vw;
+            color: #eee;
+            font-size: 15px;
+            line-height: 1.5;
+            text-align: center;
+            opacity: .85;
+        }
+
+ #prevBtn,
+        #nextBtn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 60px;
+            cursor: pointer;
+            padding: 20px;
+            opacity: .8;
+        }
+
+        #prevBtn {
+            left: 20px;
+        }
+
+        #nextBtn {
+            right: 20px;
+        }
+
+        #prevBtn:disabled,
+        #nextBtn:disabled {
+            opacity: .3;
+            cursor: default;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width:700px) {
+            .series-block {
+                padding: 70px 20px;
+            }
+
+            .series-slider img {
+                width: 220px;
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== SERIES 1 ===== -->
+
+    <div class="series-block">
+
+        <div class="series-header">
+            <h2>Menunggu Masa Setelah Masa <h2>
+                    <h2> <i>(Waiting era after era)</i> </h2>
+                    <p>
+                        Site-specific hand-drawn batik installation by Dias Prabu
+                        ARTSUBS 2025 “Material Ways”, at Komplek Balai Pemuda, Surabaya, East Java, Indonesia
+                    </p>
+        </div>
+
+        <div class="series-slider" data-series="series1">
+            
+
+
+            <img src="images/batik1.jpg" data-caption="Waiting Era after Era" onclick="openLightbox('series1',0)">
+
+            <img src="images/artsubs (1).jpg" data-caption="Waiting Era after Era" onclick="openLightbox('series1',1)">
+
+            <img src="images/artsubs (2).jpg" data-caption="Waiting Era after Era" onclick="openLightbox('series1',2)">
+
+
+            <img src="images/artsubs (3).jpg" data-caption="Waiting Era after Era" onclick="openLightbox('series1',3)">
+
+            <img src="images/batik5.jpg" data-caption="Waiting Era after Era" onclick="openLightbox('series1',4)">
+
+            <img src="images/batik6.jpg" data-caption="Waiting Era after Era" onclick="openLightbox('series1',5)">
+            <img src="images/batik7.jpg" data-caption="Waiting Era after Era" onclick="openLightbox('series1',6)">
+
+            <img src="images/batik8.jpg" data-caption="Waiting Era after Era" onclick="openLightbox('series1',7)">
+
+            <img src="images/batik2.jpg" data-caption="Waiting Era after Era" onclick="openLightbox('series1',8)">
+            
+        </div>
+        <span class="series-meta">
+        <h5>Hand-drawn batik installation primisima on grade A
+        fabric 10 m x 150 cm (2 pcs) + 9 pcs of custom tunnel tubes (variable dimension) + 3 mins 4K video
+        performance· 2025</h5>
+    </span>
+
+
+
+
+
+    </div>
+
+    
+    </div>
+
+    <!-- ===== SERIES 2 ===== -->
+
+    <div class="series-block">
+
+        <div class="series-header">
+            <h2>Between Traditions: In the circle of life and Death.</h2>
+            <h4>
+                A journey of life-cycle as a creature who connected to the Javanese ancestral paths through
+                re-imagination
+                and re-creation into the theatrical memories from the past as a lesson of our lives today and the
+                future. </h4>
+            </p>
+            <p>Curated by: Dr. Laetitia Wilson and Jude van Der Merwe (Instagram @jude_vandermerwe)</p>
+            <p>Venue: Holmes á Court Gallery, Perth WA, Australia (Instagram @gallery.hac)</p>
+            <p></p>
+        </div>
+
+        <div class="series-slider" data-series="series2">
+            <img src="images/batik10.jpg" onclick="openLightbox('series2',0)">
+            <img src="images/batik11.jpg" onclick="openLightbox('series2',1)">
+            <img src="images/batik12.jpg" onclick="openLightbox('series2',2)">
+            <img src="images/batik13.jpg" onclick="openLightbox('series2',3)">
+            <img src="images/batik14.jpg" onclick="openLightbox('series2',4)">
+            <img src="images/DETAIL 1.jpg" onclick="openLightbox('series2',5)">
+            <img src="images/DETAIL 2.jpg" onclick="openLightbox('series2',6)">
+            <img src="images/DETAIL 3.jpg" onclick="openLightbox('series2',7)">
+            <img src="images/DETAIL 4.jpg" onclick="openLightbox('series2',8)">
+            <img src="images/DETAIL 5.jpg" onclick="openLightbox('series2',9)">
+            <img src="images/figure (1).png" onclick="openLightbox('series2',10)">
+            <img src="images/figure (2).png" onclick="openLightbox('series2',11)">
+            <img src="images/figure (3).png" onclick="openLightbox('series2',12)">
+            <img src="images/figure (4).png" onclick="openLightbox('series2',13)">
+            <img src="images/figure (5).png" onclick="openLightbox('series2',14)">
+            <img src="images/figure (6).png" onclick="openLightbox('series2',15)">
+            <img src="images/figure (7).png" onclick="openLightbox('series2',16)">
+            <img src="images/figure (8).png" onclick="openLightbox('series2',17)">
+            <img src="images/figure (9).png" onclick="openLightbox('series2',18)">
+            <img src="images/figure (10).png" onclick="openLightbox('series2',19)">
+        </div>
+        <span class="series-meta">
+            <h4>Medium and Materials</h4>
+            <p>21 pcs body works on custom cutting silk cotton fabric and custom resin heads hangers.</p>
+            <p>10 pcs hand-drawn batik with batik wax and remasol dyes on prima fabric (4m x 30cm).</p>
+            <p>100 meters x 110cm drawing batik with remasol dyes on silk cotton fabric.</p>
+            <h5>Collection by Mr. Konfir Kabo, Melbourne, VIC, Australia</h5>
+        </span>
+
+    </div>
+
+    <!-- ===== SERIES 3 ===== -->
+
+    <div class="series-block">
+
+        <div class="series-header">
+            <h2>Relentlines: Through the window of the past</h2>
+            <p>
+                ARTSPACE Mackay, Queensland, Australia, 2024
+            </p>
+        </div>
+
+        <div class="series-slider" data-series="series3">
+            <img src="images/batik16.jpg" onclick="openLightbox('series3',0)">
+            <img src="images/batik17.jpg" onclick="openLightbox('series3',1)">
+            <img src="images/batik18.jpg" onclick="openLightbox('series3',2)">
+            <img src="images/batik19.jpg" onclick="openLightbox('series3',3)">
+            <img src="images/batik20.jpg" onclick="openLightbox('series3',4)">
+            <img src="images/batik21.jpg" onclick="openLightbox('series3',5)">
+            <img src="images/batik22.jpg" onclick="openLightbox('series3',6)">
+            <img src="images/batik23.jpg" onclick="openLightbox('series3',7)">
+            <img src="images/batik24.jpg" onclick="openLightbox('series3',8)">
+            <img src="images/batik25.jpg" onclick="openLightbox('series3',9)">
+            <img src="images/batik26.jpg" onclick="openLightbox('series3',10)">
+            <img src="images/batik27.jpg" onclick="openLightbox('series3',11)">
+            <img src="images/batik28.jpg" onclick="openLightbox('series3',12)">
+            <img src="images/batik29.jpg" onclick="openLightbox('series3',13)">
+            <img src="images/batik30.jpg" onclick="openLightbox('series3',14)">
+            <img src="images/batik31.jpg" onclick="openLightbox('series3',15)">
+            <img src="images/batik32.jpg" onclick="openLightbox('series3',16)">
+            <img src="images/batik33.jpg" onclick="openLightbox('series3',17)">
+            <img src="images/JIM CULLEN PHOTOGRAPHER 1.jpg" onclick="openLightbox('series3',18)">
+            <img src="images/JIM CULLEN PHOTOGRAPHER 2.jpg" onclick="openLightbox('series3',19)">
+            <img src="images/JIM CULLEN PHOTOGRAPHER 3.jpg" onclick="openLightbox('series3',20)">
+            <img src="images/JIM CULLEN PHOTOGRAPHER 4.jpg" onclick="openLightbox('series3',21)">
+            <img src="images/JIM CULLEN PHOTOGRAPHER 5.jpg" onclick="openLightbox('series3',22)">
+            <img src="images/JIM CULLEN PHOTOGRAPHER 6.jpg" onclick="openLightbox('series3',13)">
+            <img src="images/JIM CULLEN PHOTOGRAPHER 7.jpg" onclick="openLightbox('series3',14)">
+
+        </div>
+
+        <span class="series-meta">
+            <h5>Prabu employs the technique of traditional batik tulis to create large-scale hand dyed textile works as
+                a vessel for storytelling and connecting with his ancestry. His animated designs are informed by
+                Indonesian folklore and legends, represented through drawings of hybrid figures, mythological beings and
+                contemporary refiguring of traditional Indonesian motifs and symbols.</h5>
+
+        </span>
+
+
+    </div>
+    <div class="series-block">
+
+        <div class="series-header">
+            <h2><i>"Mangaranto"</i> In Time All Are Together,</h2>
+            <p>
+                Crary Art Gallery, Warren, PA, USA, 2023
+            </p>
+            <p>Love beyond traditions-drawing batik with wax and synthetic dyes, textile paint, charcoal on primis
+                grade A fabric-200cm x 110cm (2pcs)</p>
+        </div>
+
+        <div class="series-slider" data-series="series4">
+            <img src="images/crary (1).JPG" onclick="openLightbox('series4',0)">
+            <img src="images/crary (2).jpg" onclick="openLightbox('series4',1)">
+            <img src="images/crary (3).jpg" onclick="openLightbox('series4',2)">
+            <img src="images/crary (4).jpg" onclick="openLightbox('series4',3)">
+            <img src="images/crary (5).jpg" onclick="openLightbox('series4',4)">
+            <img src="images/crary (6).jpg" onclick="openLightbox('series4',5)">
+            <img src="images/crary (7).jpg" onclick="openLightbox('series4',6)">
+            <img src="images/crary (8).jpg" onclick="openLightbox('series4',7)">
+            <img src="images/crary (9).jpg" onclick="openLightbox('series4',8)">
+            <img src="images/crary (10).jpg" onclick="openLightbox('series4',9)">
+            <img src="images/crary (11).jpg" onclick="openLightbox('series4',10)">
+            <img src="images/crary (12).jpg" onclick="openLightbox('series4',11)">
+            <img src="images/crary (13).jpg" onclick="openLightbox('series4',12)">
+            <img src="images/crary (14).jpg" onclick="openLightbox('series4',13)">
+            <img src="images/crary (15).jpg" onclick="openLightbox('series4',14)">
+            <img src="images/crary (16).jpg" onclick="openLightbox('series4',15)">
+            <img src="images/crary (17).jpg" onclick="openLightbox('series4',16)">
+
+        </div>
+
+        <span class="series-meta">
+            <h5> MANGARANTO
+                In Time All Are together
+
+                The story of migrating traditions from the Batak (Toba) tribe people. Reaching their dreams and hope to
+                be a better person/family in their new place (Province, Island, region). Then, as diaspora, they will
+                collided with other tribes, culture and variety of thing. Finally, they got their minds into a
+                culmination of harmony and peace.</h5>
+
+        </span>
+
+
+    </div>
+    <div class="series-block">
+
+        <div class="series-header">
+            <h2>FLOWING LIFELINES</h2>
+            <p>
+                Broken Hill City Art Gallery,
+
+                NSW, Australia. 2022
+            </p>
+            <p>Reconnecting the memories from the spice trades based on the historical sites between
+            <p><i>Indonesia (Bugis-
+                    Makassar tribes)<i> and Australia <i>(Yolngu Aboriginal, Northern Territory)</p>
+            <h4>drawing batik with synthetic dyes on fabric</h4>
+            <h6>(Private Collection)</h6>
+        </div>
+
+        <div class="series-slider" data-series="series5">
+            <img src="images/broken hill (1).JPG" onclick="openLightbox('series5',0)">
+            <img src="images/broken hill (2).JPG" onclick="openLightbox('series5',1)">
+            <img src="images/broken hill (3).JPG" onclick="openLightbox('series5',2)">
+            <img src="images/broken hill (4).jpg" onclick="openLightbox('series5',3)">
+            <img src="images/broken hill (5).JPG" onclick="openLightbox('series5',4)">
+            <img src="images/broken hill (6).JPG" onclick="openLightbox('series5',5)">
+            <img src="images/broken hill (7).jpg" onclick="openLightbox('series5',6)">
+            <img src="images/broken hill (8).jpg" onclick="openLightbox('series5',7)">
+            <img src="images/broken hill (9).jpg" onclick="openLightbox('series5',8)">
+            <img src="images/broken hill (10).jpg" onclick="openLightbox('series5',9)">
+            <img src="images/broken hill (11).jpg" onclick="openLightbox('series5',10)">
+            <img src="images/broken hill (12).JPG" onclick="openLightbox('series5',11)">
+            <img src="images/broken hill (13).JPG" onclick="openLightbox('series5',12)">
+            <img src="images/broken hill (14).jpg" onclick="openLightbox('series5',13)">
+            <img src="images/broken hill (15).JPG" onclick="openLightbox('series5',14)">
+            <img src="images/broken hill (16).JPG" onclick="openLightbox('series5',15)">
+            <img src="images/broken hill (17).JPG" onclick="openLightbox('series5',16)">
+            <img src="images/broken hill (18).JPG" onclick="openLightbox('series5',17)">
+            <img src="images/broken hill (19).JPG" onclick="openLightbox('series5',18)">
+            <img src="images/broken hill (20).JPG" onclick="openLightbox('series5',19)">
+
+
+        </div>
+
+        <span class="series-meta">
+
+            <h5>
+                <p>Indonesia has a long relationship with Australia from a historical, social, economic and cultural
+                    exchange perspective. One of the histories that I read which even before the Australian continent
+                    was
+                    discovered by James Cook in 1770, Indonesian Makassar sailors had long sailed to the continent to
+                    trade
+                    with Aboriginal tribes (70 years earlier). On the other hand, Broken Hill is also an area that is a
+                    critical part of the arrival of Muslim traders from various countries such as Afghanistan, Egypt,
+                    Turkey
+                    and Pakistan. These traders with camels as their mounts had contributed greatly to the running of
+                    the
+                    Australian economy at that time. This is what makes me want to be part of the history of kinship
+                    that
+                    can be produced through works of art. My idea is combining the past stories to the present called
+                    “The
+                    reminiscent lines”. What was happened before can actually happening again today with different
+                    people
+                    and time. What was going on in Broken Hill in few decades before it can be lift up again today and
+                    how
+                    it’s really impact to us as a person who lived in this time.
+                </p>
+                <p>The works that I have created are a combination of drawings with hand-written batik, which is the
+                    original culture from Java in Indonesia. I called it as “drawing batik” which I continued to develop
+                    and
+                    process day by day. It also have brought me got a golden opportunity to be able to made my solo
+                    exhibition at 16Albermarle Project Space, Sydney and an arts residency at ATW (Australian Tapestry
+                    Workshop) Melbourne from last February to March 2020. My artworks have a lot to do with historical
+                    stories, narrative, folklore, urban legend and satire. The strength of the lines of the batik that I
+                    created is a way for me into the doors of history of the past and its correlation with what is
+                    actually
+                    happening today. This is very important, considering that we can provide knowledge for the nation's
+                    successors, students, and local residents to get to know the history of their own region through my
+                    contemporary drawing batik artwork.
+                </p>
+                <p>I will also make a batik tulis (hand-drawn batik) workshop that can be taught to children, students
+                    and
+                    the local community. Hand-drawn batik is a traditional art that has survived to this day and it
+                    would be
+                    great if we took part in preserving it together and teaching it to anyone. The theme for the
+                    workshop
+                    was "Re-reading Broken Hill through simple hand-drawn batik". We can create Broken Hill landscapes,
+                    plants, animals and so on. This will reinforce the history or other forms of Broken Hill through
+                    hand-drawn batik art.
+                </p>
+                <p>The number of works that I will exhibit is around 15 drawing batik on silk cotton, satin, polyester
+                    cotton and silk. The sizes I usually use for these fabrics range from 100 cm to 300 cm. The display
+                    of
+                    batik drawings is easy to hang but perhaps the challenge requires for the high sealing. However,
+                    this
+                    can still be overcome by shortening the size of the work. Another work that I brought was drawing
+                    murals
+                    that I could do there. The theme of this mural work is about the relationship between ourselves and
+                    the
+                    city where we were born and then can have a big impact globally.
+                </p>
+                <p>Even I am not from Broken Hill, I just feels like this place have lots of story with humble local
+                    community, sightseeing views and I want to be part of it with my drawing batik artworks.
+            </h5>
+            </p>
+
+        </span>
+
+
+    </div>
+    <!-- ===== LIGHTBOX ===== -->
+
+
+    <div id="lightbox">
+
+        <button id="prevBtn" onclick="prevImage()">&#10094;</button>
+
+        <div class="lightbox-content">
+            <img id="lightbox-img">
+            <div id="lightbox-desc"></div>
+        </div>
+
+        <button id="nextBtn" onclick="nextImage()">&#10095;</button>
+
+    </div>
+
+
+    <script>
+
+         const lightbox = document.getElementById("lightbox");
+        const img = document.getElementById("lightbox-img");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const descBox = document.getElementById("lightbox-desc");
+        const galleryImages = document.querySelectorAll(".paper-gallery img");
+
+
+        let currentSeries = [];
+        let currentCaptions = [];
+        let currentIndex = 0;
+        let startX = 0;
+        let scale = 1;
+
+        /* OPEN */
+
+        function openLightbox(seriesName, index) {
+
+            const series = document.querySelector(
+                `.series-slider[data-series="${seriesName}"]`
+            );
+
+            const imgs = [...series.querySelectorAll("img")];
+
+            currentSeries = imgs.map(i => i.src);
+            currentCaptions = imgs.map(i => i.dataset.caption);
+
+            currentIndex = index;
+
+            lightbox.style.display = "flex";
+            scale = 1;
+            img.style.transform = "scale(1)";
+
+            showImage();
+        }
+
+function openLightbox(index) {
+            currentIndex = index;
+            lightbox.style.display = "flex";
+            scale = 1;
+            img.style.transform = "scale(1)";
+            showImage();
+        }
+        /* SHOW */
+
+
+        function showImage() {
+            img.src = currentSeries[currentIndex];
+            caption.innerText = currentCaptions[currentIndex];
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === currentSeries.length - 1;
+        }
+
+        /* CLOSE */
+
+        lightbox.addEventListener("click", e => {
+            if (e.target === lightbox) {
+                lightbox.style.display = "none";
+            }
+        });
+
+        /* NEXT PREV */
+
+        function nextImage() {
+            if (currentIndex < currentSeries.length - 1) {
+                currentIndex++;
+                showImage();
+            }
+        }
+
+        function prevImage() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showImage();
+            }
+        }
+
+        /* SWIPE */
+
+        img.addEventListener("touchstart", e => {
+            startX = e.touches[0].clientX;
+        });
+
+        img.addEventListener("touchend", e => {
+            let diff = startX - e.changedTouches[0].clientX;
+            if (diff > 60) nextImage();
+            if (diff < -60) prevImage();
+        });
+
+        /* ZOOM */
+
+        img.addEventListener("wheel", e => {
+
+            e.preventDefault();
+
+            const zoomSpeed = 0.1;
+
+            if (e.deltaY < 0) {
+                scale += zoomSpeed;
+            } else {
+                scale -= zoomSpeed;
+            }
+
+            scale = Math.min(Math.max(scale, 0.3), 3);
+
+            img.style.transform = `scale(${scale})`;
+        });
+
+        /* SCROLL ZOOM (SMOOTH) */
+
+        img.addEventListener("wheel", e => {
+
+            e.preventDefault();
+
+            const zoomSpeed = 0.1;   // kecil = halus
+
+            if (e.deltaY < 0) {
+                scale += zoomSpeed;   // zoom in
+            } else {
+                scale -= zoomSpeed;   // zoom out
+            }
+
+            // batas aman
+            scale = Math.min(Math.max(scale, 1), 3);
+
+            img.style.transform = `scale(${scale})`;
+        });
+
+        /* KEYBOARD CONTROL */
+
+        document.addEventListener("keydown", e => {
+
+            // kalau lightbox belum terbuka → jangan ngapa-ngapain
+            if (lightbox.style.display !== "flex") return;
+
+            if (e.key === "Escape") {
+                lightbox.style.display = "none";
+            }
+
+            if (e.key === "ArrowRight") {
+                nextImage();
+            }
+
+            if (e.key === "ArrowLeft") {
+                prevImage();
+            }
+
+        });
+        function openLightbox(seriesName, index) {
+
+            const series = document.querySelector(
+                `.series-slider[data-series="${seriesName}"]`
+            );
+
+            const imgs = [...series.querySelectorAll("img")];
+
+            currentSeries = imgs.map(i => i.src);
+            currentCaptions = imgs.map(i => i.dataset.caption);
+
+            currentIndex = index;
+
+            lightbox.style.display = "flex";
+
+            /* RESET BIAR FULL NORMAL */
+            scale = 1;
+            img.style.transform = "scale(1)";
+
+            showImage();
+        }
+
+
+
+
+
+
+    </script>
+
+
+
+
+</body>
+
+</html>
