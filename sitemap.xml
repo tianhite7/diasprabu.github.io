@@ -1,11 +1,24 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://diasprabu.online/</loc></url>
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://diasprabu.online/</loc>
+    <image:image><image:loc>https://diasprabu.online/photos/ifo-2026/DSC00094-cover.webp</image:loc></image:image>
+  </url>
   <url><loc>https://diasprabu.online/about.html</loc></url>
   <url><loc>https://diasprabu.online/contact.html</loc></url>
   <url><loc>https://diasprabu.online/gallery-batik.html</loc></url>
   <url><loc>https://diasprabu.online/gallery-mural.html</loc></url>
   <url><loc>https://diasprabu.online/gallery-collaboration.html</loc></url>
   <url><loc>https://diasprabu.online/gallery-paper.html</loc></url>
-  <url><loc>https://diasprabu.online/exhibitions.html</loc></url>
+  <url><loc>https://diasprabu.online/exhibitions.html</loc>
+    <image:image><image:loc>https://diasprabu.online/photos/ifo-2026/DSC00001.webp</image:loc></image:image>
+    <image:image><image:loc>https://diasprabu.online/photos/ifo-2026/DSC00009_.webp</image:loc></image:image>
+    <image:image><image:loc>https://diasprabu.online/photos/ifo-2026/DSC00010.webp</image:loc></image:image>
+    <image:image><image:loc>https://diasprabu.online/photos/ifo-2026/DSC00083.webp</image:loc></image:image>
+    <image:image><image:loc>https://diasprabu.online/photos/ifo-2026/DSC00007.webp</image:loc></image:image>
+    <image:image><image:loc>https://diasprabu.online/photos/ifo-2026/DSC00009.webp</image:loc></image:image>
+    <image:image><image:loc>https://diasprabu.online/photos/ifo-2026/DSC00033.webp</image:loc></image:image>
+    <image:image><image:loc>https://diasprabu.online/photos/ifo-2026/DSC00080.webp</image:loc></image:image>
+    <image:image><image:loc>https://diasprabu.online/photos/ifo-2026/DSC00072.webp</image:loc></image:image>
+    <image:image><image:loc>https://diasprabu.online/photos/ifo-2026/DSC00094.webp</image:loc></image:image>
+  </url>
   <url><loc>https://diasprabu.online/residencies.html</loc></url>
 </urlset>
