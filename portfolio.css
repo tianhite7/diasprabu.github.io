@@ -18,7 +18,7 @@ button{cursor:pointer;background:none;border:none;font:inherit;padding:0}
 .icon{width:20px;height:20px;vertical-align:middle;flex:none}
 .label,dt{font:500 11px/1.5 var(--sans);color:var(--accent);text-transform:uppercase;letter-spacing:.14em}
 h1,h2,h3,.wordmark,.event strong{font:400 clamp(42px,4.3vw,78px)/1 var(--display);letter-spacing:-.044em;text-wrap:balance}
-h1{font-size:clamp(54px,7.1vw,128px)}
+h1{font-size:clamp(42px,4.9vw,84px)}
 h3{font-size:clamp(30px,2.9vw,52px)}
 :where(p,article,dd,li){text-wrap:pretty}
 [id]{scroll-margin-top:24px}
@@ -27,8 +27,7 @@ h3{font-size:clamp(30px,2.9vw,52px)}
 .main-nav,.main-nav div,.wordmark,.text-link,.intro,.section-head,.controls,footer,footer>div,.menu,.legend,.work h3,.series-info,summary,.jump,.series-nav,.bio-links,.viewer-bar,.viewer-caption,.original{display:flex;align-items:center}
 .main-nav,footer,.section-head,.intro,.series-info,.work h3,summary,.viewer-caption{justify-content:space-between}
 .main-nav{min-height:85px;border-bottom:1px solid var(--line)}
-.wordmark{font-size:31px;letter-spacing:-.05em;gap:9px;line-height:1;padding-top:5px}
-.emblem{width:27px;height:34px;color:var(--accent);margin-top:-7px}
+.wordmark{font-size:31px;letter-spacing:-.05em;line-height:1;padding-top:5px}
 .main-nav div{gap:clamp(21px,2.8vw,53px);font-size:15px}
 .main-nav div a:last-child{margin-left:1.6vw}
 .main-nav div a:last-child .icon,.text-link .icon,.original .icon{width:16px;height:16px;margin-left:5px}
@@ -36,11 +35,10 @@ h3{font-size:clamp(30px,2.9vw,52px)}
 .menu{gap:12px;padding-block:12px}
 .text-link{font-size:15px;gap:5px;width:fit-content;line-height:1.4;border-bottom:1px solid var(--line);padding:6px 0}
 .intro{gap:18px;padding:clamp(42px,5vw,95px) 0 clamp(30px,3vw,56px)}
-.home h1{font-size:clamp(68px,10.6vw,187px);line-height:.88;letter-spacing:-.065em}
-.home h1 em{letter-spacing:-.07em}
-.home .intro{padding:clamp(44px,4.4vw,86px) 0 clamp(24px,2vw,45px)}
-.intro>div{text-align:right;padding-bottom:1.1vw}
-.intro p{font:400 clamp(21px,2vw,37px)/1.07 var(--display);letter-spacing:-.024em}
+.home h1{font-size:clamp(56px,6.25vw,104px);line-height:.96;letter-spacing:-.05em}
+.home .intro{padding:clamp(34px,3.4vw,60px) 0 clamp(24px,2.4vw,44px)}
+.intro>div{text-align:right;padding-bottom:.45vw}
+.intro p{font:400 clamp(20px,1.7vw,30px)/1.07 var(--display);letter-spacing:-.024em}
 .intro p+.label{display:block;margin-top:14px}
 .featured{position:relative}
 .slide{display:block}
@@ -125,7 +123,7 @@ body:has(.viewer[open]){overflow:hidden}
 .viewer-caption .measure,.viewer-caption b{color:#eee}
 
 /* Career, artist and contact pages */
-.archive h1{margin:clamp(45px,6vw,106px) 0 40px}
+.archive h1{margin:clamp(40px,5vw,84px) 0 34px}
 .project-spread,.bio,.residency-list article{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 .project-spread img{max-height:600px;object-fit:contain}
 .poster{max-width:420px}
@@ -167,7 +165,6 @@ body:has(.viewer[open]){overflow:hidden}
   .contact-panel img{aspect-ratio:1.66}
   .rail .tile{flex-basis:calc((100% - 16px) / 2)}
   .rail img{height:45vw}
-  .home h1{font-size:11.7vw}
   .legend{font-size:13px;gap:10px}
   .legend em{font-size:22px}
   footer.wrap{align-items:flex-start;flex-direction:column}
@@ -175,11 +172,10 @@ body:has(.viewer[open]){overflow:hidden}
   .residency-list article{padding:32px 0;gap:0}
 }
 @media(max-width:640px){
-  .wordmark{font-size:26px;gap:7px}
-  .emblem{width:22px;height:28px}
+  .wordmark{font-size:26px}
   .intro{flex-direction:column;align-items:flex-start;padding:35px 0 22px;gap:12px}
-  .home .intro{padding:38px 0 22px}
-  .home h1{font-size:18.2vw;line-height:.95}
+  .home .intro{padding:32px 0 22px}
+  .home h1{font-size:clamp(46px,12.8vw,56px);line-height:1}
   .home .intro>div{text-align:left;padding:0}
   .home .intro p{font:15px/1.4 var(--sans);letter-spacing:0}
   .home .intro br{display:none}
