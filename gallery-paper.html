@@ -1,361 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery Paper Works – Dias Prabu</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-
-
-    <style>
-        /* BASIC */
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #111;
-            color: #fff;
-        }
-
-        /* PAPER GALLERY (VERTIKAL) */
-
-        .paper-gallery {
-            display: flex;
-            flex-direction: column;
-            gap: 32px;
-            align-items: center;
-            padding: 60px 20px;
-        }
-
-        .paper-gallery img {
-            width: 100%;
-            max-width: 800px;
-            height: auto;
-            border-radius: 6px;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
-            transition: transform .2s ease;
-        }
-
-        .paper-gallery img:hover {
-            transform: scale(1.02);
-        }
-
-        /* LIGHTBOX */
-
-        #lightbox {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, .9);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 999;
-        }
-
-        #lightbox img {
-            max-width: 85vw;
-            max-height: 85vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            display: block;
-            margin: auto;
-            cursor: grab;
-            transition: transform .25s ease;
-        }
-
-        /* BUTTONS */
-
-        #prevBtn,
-        #nextBtn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 60px;
-            cursor: pointer;
-            padding: 20px;
-            opacity: .8;
-        }
-
-        #prevBtn {
-            left: 20px;
-        }
-
-        #nextBtn {
-            right: 20px;
-        }
-
-        #prevBtn:disabled,
-        #nextBtn:disabled {
-            opacity: .3;
-            cursor: default;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: scale(.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        /* MOBILE */
-
-        @media(max-width:700px) {
-            .series-block {
-                padding: 70px 20px;
-            }
-
-            .series-slider img {
-                width: 220px;
-                height: 320px;
-            }
-        }
-
-        @media(max-width:700px) {
-
-            #prevBtn,
-            #nextBtn {
-                font-size: 40px;
-            }
-        }
-
-        .paper-item {
-            margin-bottom: 40px;
-            text-align: center;
-        }
-
-        .paper-title {
-            margin-top: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            letter-spacing: .5px;
-        }
-
-        .paper-year {
-            font-size: 13px;
-            opacity: .7;
-            margin-top: 4px;
-        }
-
-        .lightbox-content {
-            text-align: center;
-        }
-
-        #lightbox-desc {
-            margin-top: 16px;
-            max-width: 80vw;
-            color: #ddd;
-            font-size: 14px;
-            line-height: 1.6;
-            opacity: .85;
-        }
-    </style>
-<meta name="description" content="Works on Paper by Dias Prabu featuring The Mother Spirit.">
-<link rel="canonical" href="https://diasprabu.online/gallery-paper.html">
-<link rel="stylesheet" href="portfolio.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Works on Paper | Dias Prabu</title>
+  <meta name="description" content="Works on Paper by Dias Prabu featuring The Mother Spirit.">
+  <link rel="canonical" href="https://diasprabu.online/gallery-paper.html">
+  <meta property="og:title" content="Works on Paper | Dias Prabu">
+  <meta property="og:image" content="https://diasprabu.online/covers/1.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="navigation.js"></script>
+  
 </head>
+<body class="gallery" id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <nav class="wrap main-nav" aria-label="Main">
+    <a class="wordmark" href="index.html"><svg class="emblem" aria-hidden="true" viewBox="0 0 40 48" fill="currentColor">
+  <path d="M19 45C1 41-2 26 9 15c-3 13 1 19 5 21C6 22 21 15 19 2c17 15 3 21 7 30 4-4 6-8 5-15 10 12 5 26-12 28Z"/>
+  <path d="M20 44c-2-7-5-9 2-21-1 12 7 10-2 21" fill="var(--paper)"/>
+  <circle cx="10" cy="9" r="2"/><circle cx="31" cy="11" r="1.8"/>
+</svg>Dias Prabu</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="links" hidden>Menu <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h20M2 16h20"/></svg></button>
+    <div id="links">
+      <a href="index.html#works" class="active">Works</a>
+      <a href="exhibitions.html">Exhibitions</a>
+      <a href="residencies.html">Residencies</a>
+      <a href="gallery-collaboration.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </nav>
+</header>
+<main class="wrap" id="content">
+  <div class="intro"><h1>Works <em>on Paper</em></h1><span class="label">Acrylic, ink &amp; charcoal</span></div>
+  <section class="paper-grid" aria-label="Works on paper">
+    <a class="tile" href="images/paper1.jpg" data-description="The Mother Spirit · 70.5 × 96 cm · 2023" aria-haspopup="dialog"><img width="1280" height="889" src="media/paper-01.webp" alt="The Mother Spirit" decoding="async"><h2>The Mother Spirit</h2><span>70.5 × 96 cm · 2023</span></a>
+    <a class="tile" href="images/paper2.jpg" data-description="The ocean of love · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="1280" height="873" style="--ratio:1280/873" data-src="media/paper-02.webp" alt="The ocean of love" decoding="async"><h2>The ocean of love</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper3.jpg" data-description="The silent whisperer · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="897" height="1280" style="--ratio:897/1280" data-src="media/paper-03.webp" alt="The silent whisperer" decoding="async"><h2>The silent whisperer</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper4.jpg" data-description="Through togetherness · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/paper-04.webp" alt="Through togetherness" decoding="async"><h2>Through togetherness</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper5.jpg" data-description="Hello Ocean No. 1 · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="1280" height="854" style="--ratio:1280/854" data-src="media/paper-05.webp" alt="Hello Ocean No. 1" decoding="async"><h2>Hello Ocean No. 1</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper6.jpg" data-description="Hello Ocean No. 2 · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="1280" height="870" style="--ratio:1280/870" data-src="media/paper-06.webp" alt="Hello Ocean No. 2" decoding="async"><h2>Hello Ocean No. 2</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper7.jpg" data-description="Hello Ocean No. 3 · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="1280" height="854" style="--ratio:1280/854" data-src="media/paper-07.webp" alt="Hello Ocean No. 3" decoding="async"><h2>Hello Ocean No. 3</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper8.jpg" data-description="Hello Ocean No. 4 · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="1280" height="876" style="--ratio:1280/876" data-src="media/paper-08.webp" alt="Hello Ocean No. 4" decoding="async"><h2>Hello Ocean No. 4</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper9.jpg" data-description="Hello Ocean No. 5 · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="1280" height="988" style="--ratio:1280/988" data-src="media/paper-09.webp" alt="Hello Ocean No. 5" decoding="async"><h2>Hello Ocean No. 5</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper10.jpg" data-description="Hello Ocean No. 6 · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="1280" height="886" style="--ratio:1280/886" data-src="media/paper-10.webp" alt="Hello Ocean No. 6" decoding="async"><h2>Hello Ocean No. 6</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper11.jpg" data-description="Hello Ocean No. 7 · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="1280" height="859" style="--ratio:1280/859" data-src="media/paper-11.webp" alt="Hello Ocean No. 7" decoding="async"><h2>Hello Ocean No. 7</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper12.jpg" data-description="Hello Ocean No. 8 · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="1280" height="831" style="--ratio:1280/831" data-src="media/paper-12.webp" alt="Hello Ocean No. 8" decoding="async"><h2>Hello Ocean No. 8</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper13.jpg" data-description="Holan rohana na hu puna · 50 × 35 cm · 2022" aria-haspopup="dialog"><img width="923" height="1280" style="--ratio:923/1280" data-src="media/paper-13.webp" alt="Holan rohana na hu puna" decoding="async"><h2>Holan rohana na hu puna</h2><span>50 × 35 cm · 2022</span></a>
+    <a class="tile" href="images/paper14.jpg" data-description="Holong Sajati · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="1280" height="890" style="--ratio:1280/890" data-src="media/paper-14.webp" alt="Holong Sajati" decoding="async"><h2>Holong Sajati</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper15.jpg" data-description="Ibu dan masa depannya · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="936" height="1280" style="--ratio:936/1280" data-src="media/paper-15.webp" alt="Ibu dan masa depannya" decoding="async"><h2>Ibu dan masa depannya</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper16.jpg" data-description="Inanghu na burju · 70.5 × 96 cm · 2023" aria-haspopup="dialog"><img width="1280" height="887" style="--ratio:1280/887" data-src="media/paper-16.webp" alt="Inanghu na burju" decoding="async"><h2>Inanghu na burju</h2><span>70.5 × 96 cm · 2023</span></a>
+    <a class="tile" href="images/paper17.jpg" data-description="Mapping memories · 70 × 49 cm · 2023" aria-haspopup="dialog"><img width="916" height="1280" style="--ratio:916/1280" data-src="media/paper-17.webp" alt="Mapping memories" decoding="async"><h2>Mapping memories</h2><span>70 × 49 cm · 2023</span></a>
+    <a class="tile" href="images/paper18.jpg" data-description="Menumbuh · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="934" height="1280" style="--ratio:934/1280" data-src="media/paper-18.webp" alt="Menumbuh" decoding="async"><h2>Menumbuh</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper19.jpg" data-description="Para pendoa dari timur · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="896" height="1280" style="--ratio:896/1280" data-src="media/paper-19.webp" alt="Para pendoa dari timur" decoding="async"><h2>Para pendoa dari timur</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper20.jpg" data-description="Recalling ancestors · 50 × 35 cm · 2023" aria-haspopup="dialog"><img width="895" height="1280" style="--ratio:895/1280" data-src="media/paper-20.webp" alt="Recalling ancestors" decoding="async"><h2>Recalling ancestors</h2><span>50 × 35 cm · 2023</span></a>
+    <a class="tile" href="images/paper21.jpg" data-description="Reminiscence · 70 × 49 cm · 2023" aria-haspopup="dialog"><img width="923" height="1280" style="--ratio:923/1280" data-src="media/paper-21.webp" alt="Reminiscence" decoding="async"><h2>Reminiscence</h2><span>70 × 49 cm · 2023</span></a>
+    <a class="tile" href="images/paper22.jpg" data-description="Sejiwa · 70 × 49 cm · 2023" aria-haspopup="dialog"><img width="951" height="1280" style="--ratio:951/1280" data-src="media/paper-22.webp" alt="Sejiwa" decoding="async"><h2>Sejiwa</h2><span>70 × 49 cm · 2023</span></a>
+    <a class="tile" href="images/paper23.jpg" data-description="The deepest dream · 70 × 49 cm · 2023" aria-haspopup="dialog"><img width="882" height="1280" style="--ratio:882/1280" data-src="media/paper-23.webp" alt="The deepest dream" decoding="async"><h2>The deepest dream</h2><span>70 × 49 cm · 2023</span></a>
+    <a class="tile" href="images/paper24.jpg" data-description="The holy generations · 70 × 49 cm · 2023" aria-haspopup="dialog"><img width="1280" height="874" style="--ratio:1280/874" data-src="media/paper-24.webp" alt="The holy generations" decoding="async"><h2>The holy generations</h2><span>70 × 49 cm · 2023</span></a>
+  </section>
+</main>
+<footer class="wrap">
+  <div><a class="wordmark" href="index.html"><svg class="emblem" aria-hidden="true" viewBox="0 0 40 48" fill="currentColor">
+  <path d="M19 45C1 41-2 26 9 15c-3 13 1 19 5 21C6 22 21 15 19 2c17 15 3 21 7 30 4-4 6-8 5-15 10 12 5 26-12 28Z"/>
+  <path d="M20 44c-2-7-5-9 2-21-1 12 7 10-2 21" fill="var(--paper)"/>
+  <circle cx="10" cy="9" r="2"/><circle cx="31" cy="11" r="1.8"/>
+</svg>Dias Prabu</a><span>Yogyakarta, Indonesia</span></div>
+  <div class="footer-links"><a class="text-link" href="PORTFOLIO%20DIAS%20PRABU.pdf">Portfolio &amp; CV (PDF)<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="contact.html">Contact<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="#top">Back to top<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div>
+</footer>
 
-<body>
-<nav class="site-nav" aria-label="Main">
-  <a class="brand" href="index.html">Dias Prabu</a>
-  <button type="button" hidden aria-expanded="false" aria-controls="site-links">Menu</button>
-  <div id="site-links">
-    <a href="index.html#works">Works</a>
-    <a href="exhibitions.html">Exhibitions</a>
-    <a href="residencies.html">Residencies</a>
-    <a href="gallery-collaboration.html">Projects</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
+<dialog class="viewer" aria-label="Artwork viewer">
+  <div class="viewer-bar">
+    <a class="original" href="#" target="_blank" rel="noopener">Full resolution <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button type="button" class="enlarge" aria-label="Toggle zoom"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M15 4h5v5m0 6v5h-5M9 20H4v-5"/></svg></button><button type="button" class="dismiss" aria-label="Close viewer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
   </div>
-</nav>
-<script src="navigation.js" defer></script>
-<h1 class="gallery-title">Works on Paper</h1>
-
-    <!-- ================= PAPER GALLERY ================= -->
-
-    <section class="paper-gallery">
-<div class="paper-item">
-                    <img src="covers/3.webp" data-full="images/paper1.jpg"
-                        data-desc="The mother spirits - 70,5cm x 96cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="The mother spirits · 1" loading="eager">
-                    <div class="paper-title">The Mother Spirit</div>
-                    <div class="paper-year">2023</div>
-                </div>
-
-                <div class="paper-item">
-                    <img src="images/paper2.jpg"
-                        data-desc="The ocean of love - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="The ocean of love · 2" loading="lazy">
-                    <div class="paper-title">The ocean of love</div>
-                    <div class="paper-year">2023</div>
-                </div>
-                <div class="paper-item">
-                    <img src="images/paper3.jpg"
-                        data-desc="the silent whisperer - 50cm x 35cm-acrylic, ink and charcoal on paper-2023" role="button" tabindex="0" alt="the silent whisperer · 3" loading="lazy">
-                    <div class="paper-title">the silent whisperer</div>
-                    <div class="paper-year">2023</div>
-                </div>
-
-                <div class="paper-item">
-                    <img src="images/paper4.jpg"
-                        data-desc="through togetherness - 50cm x 35cm-acrylic, ink and charcoal on paper-2023" role="button" tabindex="0" alt="through togetherness · 4" loading="lazy">
-                    <div class="paper-title">through togetherness</div>
-                    <div class="paper-year">2023</div>
-                </div>
-                <div class="paper-item">
-                    <img src="images/paper5.jpg"
-                        data-desc="Hello Ocean no.1 - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Hello Ocean no.1 · 5" loading="lazy">
-                    <div class="paper-title">THello Ocean no.1</div>
-                    <div class="paper-year">2023</div>
-                </div>
-
-                <div class="paper-item">
-                    <img src="images/paper6.jpg"
-                        data-desc="Hello Ocean no.2 - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Hello Ocean no.2 · 6" loading="lazy">
-                    <div class="paper-title">Hello Ocean no.2</div>
-                    <div class="paper-year">2023</div>
-                </div>
-                <div class="paper-item">
-                    <img src="images/paper7.jpg"
-                        data-desc="Hello Ocean no.3 - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Hello Ocean no.3 · 7" loading="lazy">
-                    <div class="paper-title">Hello Ocean no.3</div>
-                    <div class="paper-year">2023</div>
-                </div>
-                <div class="paper-item">
-                    <img src="images/paper8.jpg"
-                        data-desc="Hello Ocean no.4 - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Hello Ocean no.4 · 8" loading="lazy">
-                    <div class="paper-title">Hello Ocean no.4</div>
-                    <div class="paper-year">2023</div>
-                </div>
-
-                <div class="paper-item">
-                    <img src="images/paper9.jpg"
-                        data-desc="Hello Ocean no.5 - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Hello Ocean no.5 · 9" loading="lazy">
-                    <div class="paper-title">Hello Ocean no.5</div>
-                    <div class="paper-year">2023</div>
-                </div>
-                <div class="paper-item">
-                    <img src="images/paper10.jpg"
-                        data-desc="Hello Ocean no.6 - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Hello Ocean no.6 · 10" loading="lazy">
-                    <div class="paper-title">Hello Ocean no.6</div>
-                    <div class="paper-year">2023</div>
-                </div>
-
-                <div class="paper-item">
-                    <img src="images/paper11.jpg"
-                        data-desc="Hello Ocean no.7 - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Hello Ocean no.7 · 11" loading="lazy">
-                    <div class="paper-title">Hello Ocean no.7</div>
-                    <div class="paper-year">2023</div>
-                </div>
-             
-                <div class="paper-item">
-                    <img src="images/paper12.jpg"
-                        data-desc="Hello Ocean no.8 - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Hello Ocean no.8 · 12" loading="lazy">
-                    <div class="paper-title">Hello Ocean no.8</div>
-                    <div class="paper-year">2023</div>
-                </div>
-                <div class="paper-item">
-                    <img src="images/paper13.jpg"
-                        data-desc="holan rohana na hu puna - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="holan rohana na hu puna · 13" loading="lazy">
-                    <div class="paper-title">holan rohana na hu puna</div>
-                    <div class="paper-year">2022</div>
-                </div>
-
-                <div class="paper-item">
-                    <img src="images/paper14.jpg"
-                        data-desc="Holong sajati - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Holong sajati · 14" loading="lazy">
-                    <div class="paper-title">Holong Sajati</div>
-                    <div class="paper-year">2023</div>
-                </div>
-                <div class="paper-item">
-                    <img src="images/paper15.jpg"
-                        data-desc="Ibu dan masa depannya - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Ibu dan masa depannya · 15" loading="lazy">
-                    <div class="paper-title">Ibu dan masa depannya</div>
-                    <div class="paper-year">2023</div>
-                </div>
-
-                <div class="paper-item">
-                    <img src="images/paper16.jpg"
-                        data-desc="Inanghu na burju - 70,5cm x 96cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Inanghu na burju · 16" loading="lazy">
-                    <div class="paper-title">Inanghu na burju</div>
-                    <div class="paper-year">2023</div>
-                </div>
-                <div class="paper-item">
-                    <img src="images/paper17.jpg"
-                        data-desc="Mapping memories - 70cm x 49 cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Mapping memories · 17" loading="lazy">
-                    <div class="paper-title">Mapping memories</div>
-                    <div class="paper-year">2023</div>
-                </div>
-                <div class="paper-item">
-                    <img src="images/paper18.jpg"
-                        data-desc="Menumbuh - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Menumbuh · 18" loading="lazy">
-                    <div class="paper-title">Menumbuh</div>
-                    <div class="paper-year">2023</div>
-                </div>
-
-                <div class="paper-item">
-                    <img src="images/paper19.jpg"
-                        data-desc="para pendoa dari timur - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="para pendoa dari timur · 19" loading="lazy">
-                    <div class="paper-title">para pendoa dari timur</div>
-                    <div class="paper-year">2023</div>
-                </div>
-                <div class="paper-item">
-                    <img src="images/paper20.jpg"
-                        data-desc="Recalling ancestors - 50cm x 35cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Recalling ancestors · 20" loading="lazy">
-                    <div class="paper-title">Recalling ancestors</div>
-                    <div class="paper-year">2023</div>
-                </div>
-
-                <div class="paper-item">
-                    <img src="images/paper21.jpg"
-                        data-desc="reminiscence - 70cm x 49 cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="reminiscence · 21" loading="lazy">
-                    <div class="paper-title">reminiscence</div>
-                    <div class="paper-year">2023</div>
-                </div>
-                <div class="paper-item">
-                    <img src="images/paper22.jpg"
-                        data-desc="Sejiwa - 70cm x 49 cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="Sejiwa · 22" loading="lazy">
-                    <div class="paper-title">Sejiwa</div>
-                    <div class="paper-year">2023</div>
-                </div>
-                <div class="paper-item">
-                    <img src="images/paper23.jpg"
-                        data-desc="The deepest dream - 70cm x 49 cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="The deepest dream · 23" loading="lazy">
-                    <div class="paper-title">The deepest dream</div>
-                    <div class="paper-year">2023</div>
-                </div>
-
-                <div class="paper-item">
-                    <img src="images/paper24.jpg"
-                        data-desc="the holy generations - 70cm x 49 cm-acrylic, ink and charcoal on paper-2023." role="button" tabindex="0" alt="the holy generations · 24" loading="lazy">
-                    <div class="paper-title">the holy generations</div>
-                    <div class="paper-year">2023</div>
-                </div>
-              
-
-            </section>
-<!-- ================= LIGHTBOX ================= -->
-
-    <dialog class="viewer" aria-label="Artwork viewer">
-  <img alt="">
-  <div>
-    <button class="prev" aria-label="Previous artwork">‹</button>
-    <span aria-live="polite"></span>
-    <button class="next" aria-label="Next artwork">›</button>
-    <button class="close" aria-label="Close">×</button>
-  </div>
+  <div class="stage"><img alt=""></div>
+  <div class="viewer-caption"><span aria-live="polite"></span><div class="controls"><span class="measure" aria-live="polite"><b>01</b> / 01</span><button type="button" class="back" aria-label="Previous image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button type="button" class="ahead" aria-label="Next image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div></div>
 </dialog>
-<script src="viewer.js"></script>
+<script defer src="viewer.js"></script>
 </body>
 </html>

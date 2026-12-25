@@ -1,267 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mural – Dias Prabu</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #000;
-            color: #fff;
-            font-family: Arial, sans-serif;
-        }
-
-        /* ===== SERIES BLOCK ===== */
-
-        .series-block {
-            padding: 100px 40px;
-        }
-
-        .series-header {
-            max-width: 700px;
-            margin-bottom: 40px;
-        }
-
-        .series-header h2 {
-            font-size: 2.2rem;
-            margin-bottom: 12px;
-        }
-
-        .series-header p {
-            color: #bbb;
-            line-height: 1.7;
-        }
-
-        /* ===== HORIZONTAL SCROLL ===== */
-
-        .series-slider {
-            display: flex;
-            gap: 30px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            padding-bottom: 20px;
-        }
-
-        .series-slider::-webkit-scrollbar {
-            height: 6px;
-        }
-
-        .series-slider::-webkit-scrollbar-thumb {
-            background: #333;
-        }
-
-        /* ITEM */
-
-        .series-slider img {
-            width: 260px;
-            height: 360px;
-            object-fit: cover;
-            flex-shrink: 0;
-            scroll-snap-align: start;
-            cursor: pointer;
-            transition: transform .3s ease;
-        }
-
-        .series-slider img:hover {
-            transform: scale(1.05);
-        }
-
-        /* ===== LIGHTBOX ===== */
-
-        #lightbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, .95);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 999;
-        }
-
-        #lightbox img {
-            max-width: 90%;
-            max-height: 90%;
-            cursor: grab;
-            touch-action: none;
-            transition: transform .15s ease;
-            animation: fadeIn .3s ease;
-        }
-        #prevBtn,
-        #nextBtn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 60px;
-            cursor: pointer;
-            padding: 20px;
-            opacity: .8;
-        }
-
-        #prevBtn {
-            left: 20px;
-        }
-
-        #nextBtn {
-            right: 20px;
-        }
-
-        #prevBtn:disabled,
-        #nextBtn:disabled {
-            opacity: .3;
-            cursor: default;
-        }
-
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: scale(.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        /* MOBILE */
-
-        @media(max-width:700px) {
-            .series-block {
-                padding: 70px 20px;
-            }
-
-            .series-slider img {
-                width: 220px;
-                height: 320px;
-            }
-        }
-    </style>
-<meta name="description" content="Murals by Dias Prabu featuring Oyod Lalang in Abu Dhabi and Jiwa Nusantara-Raga Berdiaspora in Newtown.">
-<link rel="canonical" href="https://diasprabu.online/gallery-mural.html">
-<link rel="stylesheet" href="portfolio.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Murals | Dias Prabu</title>
+  <meta name="description" content="Murals by Dias Prabu featuring Oyod Lalang in Abu Dhabi and Jiwa Nusantara-Raga Berdiaspora in Newtown.">
+  <link rel="canonical" href="https://diasprabu.online/gallery-mural.html">
+  <meta property="og:title" content="Murals | Dias Prabu">
+  <meta property="og:image" content="https://diasprabu.online/covers/1.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="navigation.js"></script>
+  
 </head>
-
-<body>
-<nav class="site-nav" aria-label="Main">
-  <a class="brand" href="index.html">Dias Prabu</a>
-  <button type="button" hidden aria-expanded="false" aria-controls="site-links">Menu</button>
-  <div id="site-links">
-    <a href="index.html#works">Works</a>
-    <a href="exhibitions.html">Exhibitions</a>
-    <a href="residencies.html">Residencies</a>
-    <a href="gallery-collaboration.html">Projects</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </div>
-</nav>
-<script src="navigation.js" defer></script>
-<h1 class="gallery-title">Murals</h1>
-
-    <section class="commission" id="oyod-lalang" aria-labelledby="oyod-title">
-        <div class="series-slider">
-            <img src="projects/oyod-lalang.webp" width="1515" height="1138" fetchpriority="high"
-                 role="button" tabindex="0" aria-haspopup="dialog"
-                 alt="Oyod Lalang. A golden branch grows from a tangle of figures above winding streams. Two birds hover and perch above the branch."
-                 data-desc="Oyod Lalang · Abu Dhabi, 2026">
-        </div>
-        <div>
-            <span>Commissioned mural · 2026</span>
-            <h2 id="oyod-title" lang="jv">Oyod Lalang</h2>
-            <p>Abu Dhabi, United Arab Emirates</p>
-            <p>Arms reach up from a mass of overlapping scales. Below, blue and green lines wind around the figures’ feet. A golden branch stretches across the wall above a handwritten verse about how roots hold people together.</p>
-            <dl>
-                <dt>Dimensions</dt><dd>3.10 × 4.15 m</dd>
-                <dt>Materials</dt><dd>Exterior acrylic wall paint, fine acrylic paint and China ink on wall, with a water-based coating</dd>
-            </dl>
-        </div>
-    </section>
-
-    <!-- ===== SERIES 1 ===== -->
-
-    <div class="series-block">
-
-        <div class="series-header">
-            <h2>JIWA NUSANTARA-RAGA BERDIASPORA </h2>
-                    <h2> <i>The story of spice trades relationship between Indonesia (Bugis and Makassar tribes) and
-                            (The
-                            Aboriginal Yolgnu from Arnhem Land NT, Australia)</i> </h2>
-                    <p>
-                        Newtown NSW, 2022-2024
-                    </p>
-        </div>
-
-        <div class="series-slider" id="series1" data-series="series1">
-
-            <img src="covers/2.webp" data-full="images/mural (1).jpg" role="button" tabindex="0" alt="Jiwa Nusantara-Raga Berdiaspora · 1" loading="lazy">
-
-            <img src="images/mural (2).jpg" role="button" tabindex="0" alt="Jiwa Nusantara-Raga Berdiaspora · 2" loading="lazy">
-
-            <img src="images/mural (3).jpg" role="button" tabindex="0" alt="Jiwa Nusantara-Raga Berdiaspora · 3" loading="lazy">
-
-
-            <img src="images/mural (4).jpg" role="button" tabindex="0" alt="Jiwa Nusantara-Raga Berdiaspora · 4" loading="lazy">
-
-            <img src="images/mural (6).jpg" role="button" tabindex="0" alt="Jiwa Nusantara-Raga Berdiaspora · 5" loading="lazy">
-
-
-        </div>
-
-        <span class="series-meta">
-            <h5>16m x 4m, acrylic and ink on wall</h5>
-        </span>
-
+<body class="gallery" id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <nav class="wrap main-nav" aria-label="Main">
+    <a class="wordmark" href="index.html"><svg class="emblem" aria-hidden="true" viewBox="0 0 40 48" fill="currentColor">
+  <path d="M19 45C1 41-2 26 9 15c-3 13 1 19 5 21C6 22 21 15 19 2c17 15 3 21 7 30 4-4 6-8 5-15 10 12 5 26-12 28Z"/>
+  <path d="M20 44c-2-7-5-9 2-21-1 12 7 10-2 21" fill="var(--paper)"/>
+  <circle cx="10" cy="9" r="2"/><circle cx="31" cy="11" r="1.8"/>
+</svg>Dias Prabu</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="links" hidden>Menu <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h20M2 16h20"/></svg></button>
+    <div id="links">
+      <a href="index.html#works" class="active">Works</a>
+      <a href="exhibitions.html">Exhibitions</a>
+      <a href="residencies.html">Residencies</a>
+      <a href="gallery-collaboration.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
+  </nav>
+</header>
+<main class="wrap" id="content">
+  <div class="intro"><h1>Murals</h1></div>
+  <nav class="series-nav" aria-label="Series"><a href="#oyod-lalang">Oyod Lalang</a><a href="#series1">Jiwa Nusantara</a><a href="#series2">From Jogja to Bega</a></nav>
 
-    <!-- ===== SERIES 2 ===== -->
-
-    <div class="series-block">
-
-        <div class="series-header">
-            <h2>From Jogja to Bega</h2>
-            <h4>
-                The story of spice trades relationship between Indonesia (Bugis
-                and Makassar tribes) and (The Aboriginal Yolgnu from Arnhem Land NT, Australia)</h4>
-            </p>
-            <p>SECCA Bega, Bega Valley, NSW, Australia, 2022</p>
-            <p></p>
-        </div>
-
-        <div class="series-slider" id="series2" data-series="series2">
-            <img src="images/mural bega.jpg" role="button" tabindex="0" alt="From Jogja to Bega · 1" loading="lazy">
-
-        </div>
-        <span class="series-meta">
-            <p>20 meters x 2,5
-                meters</p>
-        </span>
-
+  <section id="oyod-lalang" class="commission">
+    <div class="rail"><a class="tile" href="projects/oyod-lalang.webp" data-description="Oyod Lalang · Abu Dhabi, 2026" aria-haspopup="dialog"><img width="1515" height="1138" src="projects/oyod-lalang.webp" alt="Oyod Lalang · Abu Dhabi, 2026" decoding="async"></a></div>
+    <div>
+      <span class="label">Commissioned mural · 2026</span>
+      <h2 lang="jv">Oyod Lalang</h2>
+      <p class="venue">Abu Dhabi, United Arab Emirates</p>
+      <div class="prose"><p>Arms reach up from a mass of overlapping scales. Below, blue and green lines wind around the figures’ feet. A golden branch stretches across the wall above a handwritten verse about how roots hold people together.</p></div>
+      <dl><dt>Dimensions</dt><dd>3.10 × 4.15 m</dd>
+      <dt>Materials</dt><dd>Exterior acrylic wall paint, fine acrylic paint and China ink on wall, with a water-based coating</dd></dl>
     </div>
+  </section>
+  <section id="series1" class="series">
+    <div class="series-info"><div><h2>Jiwa Nusantara – Raga Berdiaspora</h2><p>Newtown, NSW, Australia · 2022–24</p></div><div class="controls"><span class="measure" aria-live="polite"><b>01</b> / 05</span><button type="button" class="back" aria-label="Previous image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button type="button" class="ahead" aria-label="Next image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div></div>
+    <div class="rail" aria-label="Jiwa Nusantara – Raga Berdiaspora" role="group">
+        <a class="tile" href="images/mural%20%281%29.jpg" data-description="Jiwa Nusantara – Raga Berdiaspora · 1 of 5" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/mural-01.webp" alt="Jiwa Nusantara – Raga Berdiaspora · 1 of 5" decoding="async"></a>
+        <a class="tile" href="images/mural%20%282%29.jpg" data-description="Jiwa Nusantara – Raga Berdiaspora · 2 of 5" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/mural-02.webp" alt="Jiwa Nusantara – Raga Berdiaspora · 2 of 5" decoding="async"></a>
+        <a class="tile" href="images/mural%20%283%29.jpg" data-description="Jiwa Nusantara – Raga Berdiaspora · 3 of 5" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/mural-03.webp" alt="Jiwa Nusantara – Raga Berdiaspora · 3 of 5" decoding="async"></a>
+        <a class="tile" href="images/mural%20%284%29.jpg" data-description="Jiwa Nusantara – Raga Berdiaspora · 4 of 5" aria-haspopup="dialog"><img width="1280" height="427" style="--ratio:1280/427" data-src="media/mural-04.webp" alt="Jiwa Nusantara – Raga Berdiaspora · 4 of 5" decoding="async"></a>
+        <a class="tile" href="images/mural%20%286%29.jpg" data-description="Jiwa Nusantara – Raga Berdiaspora · 5 of 5" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/mural-05.webp" alt="Jiwa Nusantara – Raga Berdiaspora · 5 of 5" decoding="async"></a>
+    </div>
+    
+    <details><summary>About this work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M12 3v18"/></svg></summary><div class="prose"><p>JIWA NUSANTARA-RAGA BERDIASPORA The story of spice trades relationship between Indonesia (Bugis and Makassar tribes) and (The Aboriginal Yolgnu from Arnhem Land NT, Australia) Newtown NSW, 2022-2024</p><p>16m x 4m, acrylic and ink on wall</p></div></details>
+  </section>
+  <section id="series2" class="series">
+    <div class="series-info"><div><h2>From Jogja to Bega</h2><p>SECCA · Bega Valley, NSW, Australia · 2022</p></div></div>
+    <div class="rail" aria-label="From Jogja to Bega" role="group">
+        <a class="tile" href="images/mural%20bega.jpg" data-description="From Jogja to Bega · 1 of 1" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/mural-06.webp" alt="From Jogja to Bega · 1 of 1" decoding="async"></a>
+    </div>
+    
+    <details><summary>About this work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M12 3v18"/></svg></summary><div class="prose"><p>From Jogja to Bega The story of spice trades relationship between Indonesia (Bugis and Makassar tribes) and (The Aboriginal Yolgnu from Arnhem Land NT, Australia) SECCA Bega, Bega Valley, NSW, Australia, 2022</p><p>20 meters x 2,5 meters</p></div></details>
+  </section>
 
-    <!-- ===== LIGHTBOX ===== -->
+</main>
+<footer class="wrap">
+  <div><a class="wordmark" href="index.html"><svg class="emblem" aria-hidden="true" viewBox="0 0 40 48" fill="currentColor">
+  <path d="M19 45C1 41-2 26 9 15c-3 13 1 19 5 21C6 22 21 15 19 2c17 15 3 21 7 30 4-4 6-8 5-15 10 12 5 26-12 28Z"/>
+  <path d="M20 44c-2-7-5-9 2-21-1 12 7 10-2 21" fill="var(--paper)"/>
+  <circle cx="10" cy="9" r="2"/><circle cx="31" cy="11" r="1.8"/>
+</svg>Dias Prabu</a><span>Yogyakarta, Indonesia</span></div>
+  <div class="footer-links"><a class="text-link" href="PORTFOLIO%20DIAS%20PRABU.pdf">Portfolio &amp; CV (PDF)<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="contact.html">Contact<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="#top">Back to top<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div>
+</footer>
 
-    <dialog class="viewer" aria-label="Artwork viewer">
-  <img alt="">
-  <div>
-    <button class="prev" aria-label="Previous artwork">‹</button>
-    <span aria-live="polite"></span>
-    <button class="next" aria-label="Next artwork">›</button>
-    <button class="close" aria-label="Close">×</button>
+<dialog class="viewer" aria-label="Artwork viewer">
+  <div class="viewer-bar">
+    <a class="original" href="#" target="_blank" rel="noopener">Full resolution <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button type="button" class="enlarge" aria-label="Toggle zoom"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M15 4h5v5m0 6v5h-5M9 20H4v-5"/></svg></button><button type="button" class="dismiss" aria-label="Close viewer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
   </div>
+  <div class="stage"><img alt=""></div>
+  <div class="viewer-caption"><span aria-live="polite"></span><div class="controls"><span class="measure" aria-live="polite"><b>01</b> / 01</span><button type="button" class="back" aria-label="Previous image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button type="button" class="ahead" aria-label="Next image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div></div>
 </dialog>
-<script src="viewer.js"></script>
+<script defer src="viewer.js"></script>
 </body>
 </html>
