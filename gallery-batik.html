@@ -1,512 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Batik Series – Dias Prabu</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #000;
-            color: #fff;
-            font-family: Arial, sans-serif;
-        }
-
-        /* ===== SERIES BLOCK ===== */
-
-        .series-block {
-            padding: 100px 40px;
-        }
-
-        .series-header {
-            max-width: 700px;
-            margin-bottom: 40px;
-        }
-
-        .series-header h2 {
-            font-size: 2.2rem;
-            margin-bottom: 12px;
-        }
-
-        .series-header p {
-            color: #bbb;
-            line-height: 1.7;
-        }
-
-        /* ===== HORIZONTAL SCROLL ===== */
-
-        .series-slider {
-            display: flex;
-            gap: 30px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            padding-bottom: 20px;
-        }
-
-        .series-slider::-webkit-scrollbar {
-            height: 6px;
-        }
-
-        .series-slider::-webkit-scrollbar-thumb {
-            background: #333;
-        }
-
-        /* ITEM */
-
-        .series-slider img {
-            width: 260px;
-            height: 360px;
-            object-fit: cover;
-            flex-shrink: 0;
-            scroll-snap-align: start;
-            cursor: pointer;
-            transition: transform .3s ease;
-        }
-
-        .series-slider img:hover {
-            transform: scale(1.05);
-        }
-
-        /* ===== LIGHTBOX ===== */
-
-             #lightbox {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, .9);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 999;
-        }
-
-        #lightbox img {
-            max-width: 85vw;
-            max-height: 85vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            display: block;
-            margin: auto;
-            cursor: grab;
-            transition: transform .25s ease;
-        }
-
-
-
-        .lightbox-content {
-            text-align: center;
-        }
-
-        #lightbox-caption {
-            margin-top: 16px;
-            max-width: 85vw;
-            color: #eee;
-            font-size: 15px;
-            line-height: 1.5;
-            text-align: center;
-            opacity: .85;
-        }
-
- #prevBtn,
-        #nextBtn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 60px;
-            cursor: pointer;
-            padding: 20px;
-            opacity: .8;
-        }
-
-        #prevBtn {
-            left: 20px;
-        }
-
-        #nextBtn {
-            right: 20px;
-        }
-
-        #prevBtn:disabled,
-        #nextBtn:disabled {
-            opacity: .3;
-            cursor: default;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: scale(.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        /* MOBILE */
-
-        @media(max-width:700px) {
-            .series-block {
-                padding: 70px 20px;
-            }
-
-            .series-slider img {
-                width: 220px;
-                height: 320px;
-            }
-        }
-    </style>
-<meta name="description" content="Batik Series by Dias Prabu featuring Waiting Era after Era.">
-<link rel="canonical" href="https://diasprabu.online/gallery-batik.html">
-<link rel="stylesheet" href="portfolio.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batik Series | Dias Prabu</title>
+  <meta name="description" content="Batik Series by Dias Prabu featuring Waiting Era after Era.">
+  <link rel="canonical" href="https://diasprabu.online/gallery-batik.html">
+  <meta property="og:title" content="Batik Series | Dias Prabu">
+  <meta property="og:image" content="https://diasprabu.online/covers/1.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="navigation.js"></script>
+  
 </head>
-
-<body>
-<nav class="site-nav" aria-label="Main">
-  <a class="brand" href="index.html">Dias Prabu</a>
-  <button type="button" hidden aria-expanded="false" aria-controls="site-links">Menu</button>
-  <div id="site-links">
-    <a href="index.html#works">Works</a>
-    <a href="exhibitions.html">Exhibitions</a>
-    <a href="residencies.html">Residencies</a>
-    <a href="gallery-collaboration.html">Projects</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </div>
-</nav>
-<script src="navigation.js" defer></script>
-<h1 class="gallery-title">Batik Series</h1>
-
-    <!-- ===== SERIES 1 ===== -->
-
-    <div class="series-block">
-
-        <div class="series-header">
-            <h2>Menunggu Masa Setelah Masa </h2>
-                    <h2> <i>(Waiting era after era)</i> </h2>
-                    <p>
-                        Site-specific hand-drawn batik installation by Dias Prabu
-                        ARTSUBS 2025 “Material Ways”, at Komplek Balai Pemuda, Surabaya, East Java, Indonesia
-                    </p>
-        </div>
-
-        <div class="series-slider" id="series1" data-series="series1">
-            
-
-
-            <img src="covers/0.webp" data-full="images/batik1.jpg" role="button" tabindex="0" alt="Waiting Era after Era · 1" loading="eager">
-
-            <img src="images/artsubs (1).jpg" role="button" tabindex="0" alt="Waiting Era after Era · 2" loading="lazy">
-
-            <img src="images/artsubs (2).jpg" role="button" tabindex="0" alt="Waiting Era after Era · 3" loading="lazy">
-
-
-            <img src="images/artsubs (3).jpg" role="button" tabindex="0" alt="Waiting Era after Era · 4" loading="lazy">
-
-            <img src="images/batik5.jpg" role="button" tabindex="0" alt="Waiting Era after Era · 5" loading="lazy">
-
-            <img src="images/batik6.jpg" role="button" tabindex="0" alt="Waiting Era after Era · 6" loading="lazy">
-            <img src="images/batik7.jpg" role="button" tabindex="0" alt="Waiting Era after Era · 7" loading="lazy">
-
-            <img src="images/batik8.jpg" role="button" tabindex="0" alt="Waiting Era after Era · 8" loading="lazy">
-
-            <img src="images/batik2.jpg" role="button" tabindex="0" alt="Waiting Era after Era · 9" loading="lazy">
-            
-        </div>
-        <span class="series-meta">
-        <h5>Hand-drawn batik installation primisima on grade A
-        fabric 10 m x 150 cm (2 pcs) + 9 pcs of custom tunnel tubes (variable dimension) + 3 mins 4K video
-        performance· 2025</h5>
-    </span>
-
-
-
-
-
+<body class="gallery" id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <nav class="wrap main-nav" aria-label="Main">
+    <a class="wordmark" href="index.html">Dias Prabu</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="links" hidden>Menu <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h20M2 16h20"/></svg></button>
+    <div id="links">
+      <a href="index.html#works" class="active">Works</a>
+      <a href="exhibitions.html">Exhibitions</a>
+      <a href="residencies.html">Residencies</a>
+      <a href="gallery-collaboration.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
-
+  </nav>
+</header>
+<main class="wrap" id="content">
+  <div class="intro"><h1>Batik <em>Series</em></h1></div>
+  <nav class="series-nav" aria-label="Series"><a href="#series1">Waiting Era after Era</a><a href="#series2">Between Traditions</a><a href="#series3">Relentlines</a><a href="#series4">Mangaranto</a><a href="#series5">Flowing Lifelines</a></nav>
+  <section id="series1" class="series">
+    <div class="series-info"><div><h2>Waiting Era after Era</h2><p>ARTSUBS · Surabaya, Indonesia · 2025</p></div><div class="controls"><span class="measure" aria-live="polite"><b>01</b> / 09</span><button type="button" class="back" aria-label="Previous image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button type="button" class="ahead" aria-label="Next image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div></div>
+    <div class="rail" aria-label="Waiting Era after Era" role="group">
+        <a class="tile" href="images/batik1.jpg" data-description="Waiting Era after Era · 1 of 9" aria-haspopup="dialog"><img width="1600" height="1067" src="media/batik-01.webp" alt="Waiting Era after Era · 1 of 9" decoding="async"></a>
+        <a class="tile" href="images/artsubs%20%281%29.jpg" data-description="Waiting Era after Era · 2 of 9" aria-haspopup="dialog"><img width="960" height="1280" style="--ratio:960/1280" data-src="media/batik-02.webp" alt="Waiting Era after Era · 2 of 9" decoding="async"></a>
+        <a class="tile" href="images/artsubs%20%282%29.jpg" data-description="Waiting Era after Era · 3 of 9" aria-haspopup="dialog"><img width="960" height="1280" style="--ratio:960/1280" data-src="media/batik-03.webp" alt="Waiting Era after Era · 3 of 9" decoding="async"></a>
+        <a class="tile" href="images/artsubs%20%283%29.jpg" data-description="Waiting Era after Era · 4 of 9" aria-haspopup="dialog"><img width="1280" height="960" style="--ratio:1280/960" data-src="media/batik-04.webp" alt="Waiting Era after Era · 4 of 9" decoding="async"></a>
+        <a class="tile" href="images/batik5.jpg" data-description="Waiting Era after Era · 5 of 9" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-05.webp" alt="Waiting Era after Era · 5 of 9" decoding="async"></a>
+        <a class="tile" href="images/batik6.jpg" data-description="Waiting Era after Era · 6 of 9" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-06.webp" alt="Waiting Era after Era · 6 of 9" decoding="async"></a>
+        <a class="tile" href="images/batik7.jpg" data-description="Waiting Era after Era · 7 of 9" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-07.webp" alt="Waiting Era after Era · 7 of 9" decoding="async"></a>
+        <a class="tile" href="images/batik8.jpg" data-description="Waiting Era after Era · 8 of 9" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-08.webp" alt="Waiting Era after Era · 8 of 9" decoding="async"></a>
+        <a class="tile" href="images/batik2.jpg" data-description="Waiting Era after Era · 9 of 9" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/batik-09.webp" alt="Waiting Era after Era · 9 of 9" decoding="async"></a>
+    </div>
     
+    <details><summary>About this work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M12 3v18"/></svg></summary><div class="prose"><p>Menunggu Masa Setelah Masa (Waiting era after era) Site-specific hand-drawn batik installation by Dias Prabu ARTSUBS 2025 “Material Ways”, at Komplek Balai Pemuda, Surabaya, East Java, Indonesia</p><p>Hand-drawn batik installation primisima on grade A fabric 10 m x 150 cm (2 pcs) + 9 pcs of custom tunnel tubes (variable dimension) + 3 mins 4K video performance· 2025</p></div></details>
+  </section>
+  <section id="series2" class="series">
+    <div class="series-info"><div><h2>Between Traditions</h2><p>Holmes à Court Gallery · Perth, Australia</p></div><div class="controls"><span class="measure" aria-live="polite"><b>01</b> / 20</span><button type="button" class="back" aria-label="Previous image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button type="button" class="ahead" aria-label="Next image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div></div>
+    <div class="rail" aria-label="Between Traditions" role="group">
+        <a class="tile" href="images/batik10.jpg" data-description="Between Traditions · 1 of 20" aria-haspopup="dialog"><img width="1600" height="1066" style="--ratio:1600/1066" data-src="media/batik-10.webp" alt="Between Traditions · 1 of 20" decoding="async"></a>
+        <a class="tile" href="images/batik11.jpg" data-description="Between Traditions · 2 of 20" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/batik-11.webp" alt="Between Traditions · 2 of 20" decoding="async"></a>
+        <a class="tile" href="images/batik12.jpg" data-description="Between Traditions · 3 of 20" aria-haspopup="dialog"><img width="960" height="1280" style="--ratio:960/1280" data-src="media/batik-12.webp" alt="Between Traditions · 3 of 20" decoding="async"></a>
+        <a class="tile" href="images/batik13.jpg" data-description="Between Traditions · 4 of 20" aria-haspopup="dialog"><img width="1024" height="1280" style="--ratio:1024/1280" data-src="media/batik-13.webp" alt="Between Traditions · 4 of 20" decoding="async"></a>
+        <a class="tile" href="images/batik14.jpg" data-description="Between Traditions · 5 of 20" aria-haspopup="dialog"><img width="960" height="1280" style="--ratio:960/1280" data-src="media/batik-14.webp" alt="Between Traditions · 5 of 20" decoding="async"></a>
+        <a class="tile" href="images/DETAIL%201.jpg" data-description="Between Traditions · 6 of 20" aria-haspopup="dialog"><img width="960" height="1280" style="--ratio:960/1280" data-src="media/batik-15.webp" alt="Between Traditions · 6 of 20" decoding="async"></a>
+        <a class="tile" href="images/DETAIL%202.jpg" data-description="Between Traditions · 7 of 20" aria-haspopup="dialog"><img width="960" height="1280" style="--ratio:960/1280" data-src="media/batik-16.webp" alt="Between Traditions · 7 of 20" decoding="async"></a>
+        <a class="tile" href="images/DETAIL%203.jpg" data-description="Between Traditions · 8 of 20" aria-haspopup="dialog"><img width="960" height="1280" style="--ratio:960/1280" data-src="media/batik-17.webp" alt="Between Traditions · 8 of 20" decoding="async"></a>
+        <a class="tile" href="images/DETAIL%204.jpg" data-description="Between Traditions · 9 of 20" aria-haspopup="dialog"><img width="960" height="1280" style="--ratio:960/1280" data-src="media/batik-18.webp" alt="Between Traditions · 9 of 20" decoding="async"></a>
+        <a class="tile" href="images/DETAIL%205.jpg" data-description="Between Traditions · 10 of 20" aria-haspopup="dialog"><img width="720" height="1280" style="--ratio:720/1280" data-src="media/batik-19.webp" alt="Between Traditions · 10 of 20" decoding="async"></a>
+        <a class="tile" href="images/figure%20%281%29.png" data-description="Between Traditions · 11 of 20" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-20.webp" alt="Between Traditions · 11 of 20" decoding="async"></a>
+        <a class="tile" href="images/figure%20%282%29.png" data-description="Between Traditions · 12 of 20" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-21.webp" alt="Between Traditions · 12 of 20" decoding="async"></a>
+        <a class="tile" href="images/figure%20%283%29.png" data-description="Between Traditions · 13 of 20" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-22.webp" alt="Between Traditions · 13 of 20" decoding="async"></a>
+        <a class="tile" href="images/figure%20%284%29.png" data-description="Between Traditions · 14 of 20" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-23.webp" alt="Between Traditions · 14 of 20" decoding="async"></a>
+        <a class="tile" href="images/figure%20%285%29.png" data-description="Between Traditions · 15 of 20" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-24.webp" alt="Between Traditions · 15 of 20" decoding="async"></a>
+        <a class="tile" href="images/figure%20%286%29.png" data-description="Between Traditions · 16 of 20" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-25.webp" alt="Between Traditions · 16 of 20" decoding="async"></a>
+        <a class="tile" href="images/figure%20%287%29.png" data-description="Between Traditions · 17 of 20" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-26.webp" alt="Between Traditions · 17 of 20" decoding="async"></a>
+        <a class="tile" href="images/figure%20%288%29.png" data-description="Between Traditions · 18 of 20" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-27.webp" alt="Between Traditions · 18 of 20" decoding="async"></a>
+        <a class="tile" href="images/figure%20%289%29.png" data-description="Between Traditions · 19 of 20" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-28.webp" alt="Between Traditions · 19 of 20" decoding="async"></a>
+        <a class="tile" href="images/figure%20%2810%29.png" data-description="Between Traditions · 20 of 20" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-29.webp" alt="Between Traditions · 20 of 20" decoding="async"></a>
     </div>
-
-    <!-- ===== SERIES 2 ===== -->
-
-    <div class="series-block">
-
-        <div class="series-header">
-            <h2>Between Traditions: In the circle of life and Death.</h2>
-            <h4>
-                A journey of life-cycle as a creature who connected to the Javanese ancestral paths through
-                re-imagination
-                and re-creation into the theatrical memories from the past as a lesson of our lives today and the
-                future. </h4>
-            </p>
-            <p>Curated by: Dr. Laetitia Wilson and Jude van Der Merwe (Instagram @jude_vandermerwe)</p>
-            <p>Venue: Holmes á Court Gallery, Perth WA, Australia (Instagram @gallery.hac)</p>
-            <p></p>
-        </div>
-
-        <div class="series-slider" id="series2" data-series="series2">
-            <img src="images/batik10.jpg" role="button" tabindex="0" alt="Between Traditions · 1" loading="lazy">
-            <img src="images/batik11.jpg" role="button" tabindex="0" alt="Between Traditions · 2" loading="lazy">
-            <img src="images/batik12.jpg" role="button" tabindex="0" alt="Between Traditions · 3" loading="lazy">
-            <img src="images/batik13.jpg" role="button" tabindex="0" alt="Between Traditions · 4" loading="lazy">
-            <img src="images/batik14.jpg" role="button" tabindex="0" alt="Between Traditions · 5" loading="lazy">
-            <img src="images/DETAIL 1.jpg" role="button" tabindex="0" alt="Between Traditions · 6" loading="lazy">
-            <img src="images/DETAIL 2.jpg" role="button" tabindex="0" alt="Between Traditions · 7" loading="lazy">
-            <img src="images/DETAIL 3.jpg" role="button" tabindex="0" alt="Between Traditions · 8" loading="lazy">
-            <img src="images/DETAIL 4.jpg" role="button" tabindex="0" alt="Between Traditions · 9" loading="lazy">
-            <img src="images/DETAIL 5.jpg" role="button" tabindex="0" alt="Between Traditions · 10" loading="lazy">
-            <img src="images/figure (1).png" role="button" tabindex="0" alt="Between Traditions · 11" loading="lazy">
-            <img src="images/figure (2).png" role="button" tabindex="0" alt="Between Traditions · 12" loading="lazy">
-            <img src="images/figure (3).png" role="button" tabindex="0" alt="Between Traditions · 13" loading="lazy">
-            <img src="images/figure (4).png" role="button" tabindex="0" alt="Between Traditions · 14" loading="lazy">
-            <img src="images/figure (5).png" role="button" tabindex="0" alt="Between Traditions · 15" loading="lazy">
-            <img src="images/figure (6).png" role="button" tabindex="0" alt="Between Traditions · 16" loading="lazy">
-            <img src="images/figure (7).png" role="button" tabindex="0" alt="Between Traditions · 17" loading="lazy">
-            <img src="images/figure (8).png" role="button" tabindex="0" alt="Between Traditions · 18" loading="lazy">
-            <img src="images/figure (9).png" role="button" tabindex="0" alt="Between Traditions · 19" loading="lazy">
-            <img src="images/figure (10).png" role="button" tabindex="0" alt="Between Traditions · 20" loading="lazy">
-        </div>
-        <span class="series-meta">
-            <h4>Medium and Materials</h4>
-            <p>21 pcs body works on custom cutting silk cotton fabric and custom resin heads hangers.</p>
-            <p>10 pcs hand-drawn batik with batik wax and remasol dyes on prima fabric (4m x 30cm).</p>
-            <p>100 meters x 110cm drawing batik with remasol dyes on silk cotton fabric.</p>
-            <h5>Collection by Mr. Konfir Kabo, Melbourne, VIC, Australia</h5>
-        </span>
-
+    
+    <details><summary>About this work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M12 3v18"/></svg></summary><div class="prose"><p>Between Traditions: In the circle of life and Death. A journey of life-cycle as a creature who connected to the Javanese ancestral paths through re-imagination and re-creation into the theatrical memories from the past as a lesson of our lives today and the future. Curated by: Dr. Laetitia Wilson and Jude van Der Merwe (Instagram @jude_vandermerwe) Venue: Holmes á Court Gallery, Perth WA, Australia (Instagram @gallery.hac)</p><p>21 pcs body works on custom cutting silk cotton fabric and custom resin heads hangers.</p><p>10 pcs hand-drawn batik with batik wax and remasol dyes on prima fabric (4m x 30cm).</p><p>100 meters x 110cm drawing batik with remasol dyes on silk cotton fabric.</p></div></details>
+  </section>
+  <section id="series3" class="series">
+    <div class="series-info"><div><h2>Relentlines</h2><p>Artspace Mackay · Queensland, Australia · 2024</p></div><div class="controls"><span class="measure" aria-live="polite"><b>01</b> / 25</span><button type="button" class="back" aria-label="Previous image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button type="button" class="ahead" aria-label="Next image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div></div>
+    <div class="rail" aria-label="Relentlines" role="group">
+        <a class="tile" href="images/batik16.jpg" data-description="Relentlines · 1 of 25" aria-haspopup="dialog"><img width="905" height="1280" style="--ratio:905/1280" data-src="media/batik-30.webp" alt="Relentlines · 1 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik17.jpg" data-description="Relentlines · 2 of 25" aria-haspopup="dialog"><img width="905" height="1280" style="--ratio:905/1280" data-src="media/batik-31.webp" alt="Relentlines · 2 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik18.jpg" data-description="Relentlines · 3 of 25" aria-haspopup="dialog"><img width="905" height="1280" style="--ratio:905/1280" data-src="media/batik-32.webp" alt="Relentlines · 3 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik19.jpg" data-description="Relentlines · 4 of 25" aria-haspopup="dialog"><img width="905" height="1280" style="--ratio:905/1280" data-src="media/batik-33.webp" alt="Relentlines · 4 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik20.jpg" data-description="Relentlines · 5 of 25" aria-haspopup="dialog"><img width="905" height="1280" style="--ratio:905/1280" data-src="media/batik-34.webp" alt="Relentlines · 5 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik21.jpg" data-description="Relentlines · 6 of 25" aria-haspopup="dialog"><img width="905" height="1280" style="--ratio:905/1280" data-src="media/batik-35.webp" alt="Relentlines · 6 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik22.jpg" data-description="Relentlines · 7 of 25" aria-haspopup="dialog"><img width="914" height="1280" style="--ratio:914/1280" data-src="media/batik-36.webp" alt="Relentlines · 7 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik23.jpg" data-description="Relentlines · 8 of 25" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/batik-37.webp" alt="Relentlines · 8 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik24.jpg" data-description="Relentlines · 9 of 25" aria-haspopup="dialog"><img width="914" height="1280" style="--ratio:914/1280" data-src="media/batik-38.webp" alt="Relentlines · 9 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik25.jpg" data-description="Relentlines · 10 of 25" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/batik-39.webp" alt="Relentlines · 10 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik26.jpg" data-description="Relentlines · 11 of 25" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/batik-40.webp" alt="Relentlines · 11 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik27.jpg" data-description="Relentlines · 12 of 25" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/batik-41.webp" alt="Relentlines · 12 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik28.jpg" data-description="Relentlines · 13 of 25" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/batik-42.webp" alt="Relentlines · 13 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik29.jpg" data-description="Relentlines · 14 of 25" aria-haspopup="dialog"><img width="1280" height="533" style="--ratio:1280/533" data-src="media/batik-43.webp" alt="Relentlines · 14 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik30.jpg" data-description="Relentlines · 15 of 25" aria-haspopup="dialog"><img width="905" height="1280" style="--ratio:905/1280" data-src="media/batik-44.webp" alt="Relentlines · 15 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik31.jpg" data-description="Relentlines · 16 of 25" aria-haspopup="dialog"><img width="1280" height="914" style="--ratio:1280/914" data-src="media/batik-45.webp" alt="Relentlines · 16 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik32.jpg" data-description="Relentlines · 17 of 25" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/batik-46.webp" alt="Relentlines · 17 of 25" decoding="async"></a>
+        <a class="tile" href="images/batik33.jpg" data-description="Relentlines · 18 of 25" aria-haspopup="dialog"><img width="1280" height="853" style="--ratio:1280/853" data-src="media/batik-47.webp" alt="Relentlines · 18 of 25" decoding="async"></a>
+        <a class="tile" href="images/JIM%20CULLEN%20PHOTOGRAPHER%201.jpg" data-description="Relentlines · 19 of 25" aria-haspopup="dialog"><img width="1280" height="852" style="--ratio:1280/852" data-src="media/batik-48.webp" alt="Relentlines · 19 of 25" decoding="async"></a>
+        <a class="tile" href="images/JIM%20CULLEN%20PHOTOGRAPHER%202.jpg" data-description="Relentlines · 20 of 25" aria-haspopup="dialog"><img width="1280" height="852" style="--ratio:1280/852" data-src="media/batik-49.webp" alt="Relentlines · 20 of 25" decoding="async"></a>
+        <a class="tile" href="images/JIM%20CULLEN%20PHOTOGRAPHER%203.jpg" data-description="Relentlines · 21 of 25" aria-haspopup="dialog"><img width="1280" height="852" style="--ratio:1280/852" data-src="media/batik-50.webp" alt="Relentlines · 21 of 25" decoding="async"></a>
+        <a class="tile" href="images/JIM%20CULLEN%20PHOTOGRAPHER%204.jpg" data-description="Relentlines · 22 of 25" aria-haspopup="dialog"><img width="1280" height="852" style="--ratio:1280/852" data-src="media/batik-51.webp" alt="Relentlines · 22 of 25" decoding="async"></a>
+        <a class="tile" href="images/JIM%20CULLEN%20PHOTOGRAPHER%205.jpg" data-description="Relentlines · 23 of 25" aria-haspopup="dialog"><img width="1280" height="852" style="--ratio:1280/852" data-src="media/batik-52.webp" alt="Relentlines · 23 of 25" decoding="async"></a>
+        <a class="tile" href="images/JIM%20CULLEN%20PHOTOGRAPHER%206.jpg" data-description="Relentlines · 24 of 25" aria-haspopup="dialog"><img width="1280" height="852" style="--ratio:1280/852" data-src="media/batik-53.webp" alt="Relentlines · 24 of 25" decoding="async"></a>
+        <a class="tile" href="images/JIM%20CULLEN%20PHOTOGRAPHER%207.jpg" data-description="Relentlines · 25 of 25" aria-haspopup="dialog"><img width="1280" height="852" style="--ratio:1280/852" data-src="media/batik-54.webp" alt="Relentlines · 25 of 25" decoding="async"></a>
     </div>
-
-    <!-- ===== SERIES 3 ===== -->
-
-    <div class="series-block">
-
-        <div class="series-header">
-            <h2>Relentlines: Through the window of the past</h2>
-            <p>
-                ARTSPACE Mackay, Queensland, Australia, 2024
-            </p>
-        </div>
-
-        <div class="series-slider" id="series3" data-series="series3">
-            <img src="images/batik16.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 1" loading="lazy">
-            <img src="images/batik17.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 2" loading="lazy">
-            <img src="images/batik18.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 3" loading="lazy">
-            <img src="images/batik19.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 4" loading="lazy">
-            <img src="images/batik20.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 5" loading="lazy">
-            <img src="images/batik21.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 6" loading="lazy">
-            <img src="images/batik22.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 7" loading="lazy">
-            <img src="images/batik23.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 8" loading="lazy">
-            <img src="images/batik24.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 9" loading="lazy">
-            <img src="images/batik25.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 10" loading="lazy">
-            <img src="images/batik26.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 11" loading="lazy">
-            <img src="images/batik27.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 12" loading="lazy">
-            <img src="images/batik28.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 13" loading="lazy">
-            <img src="images/batik29.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 14" loading="lazy">
-            <img src="images/batik30.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 15" loading="lazy">
-            <img src="images/batik31.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 16" loading="lazy">
-            <img src="images/batik32.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 17" loading="lazy">
-            <img src="images/batik33.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 18" loading="lazy">
-            <img src="images/JIM CULLEN PHOTOGRAPHER 1.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 19" loading="lazy">
-            <img src="images/JIM CULLEN PHOTOGRAPHER 2.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 20" loading="lazy">
-            <img src="images/JIM CULLEN PHOTOGRAPHER 3.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 21" loading="lazy">
-            <img src="images/JIM CULLEN PHOTOGRAPHER 4.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 22" loading="lazy">
-            <img src="images/JIM CULLEN PHOTOGRAPHER 5.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 23" loading="lazy">
-            <img src="images/JIM CULLEN PHOTOGRAPHER 6.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 24" loading="lazy">
-            <img src="images/JIM CULLEN PHOTOGRAPHER 7.jpg" role="button" tabindex="0" alt="Through the Window of the Past · 25" loading="lazy">
-
-        </div>
-
-        <span class="series-meta">
-            <h5>Prabu employs the technique of traditional batik tulis to create large-scale hand dyed textile works as
-                a vessel for storytelling and connecting with his ancestry. His animated designs are informed by
-                Indonesian folklore and legends, represented through drawings of hybrid figures, mythological beings and
-                contemporary refiguring of traditional Indonesian motifs and symbols.</h5>
-
-        </span>
-
-
+    
+    <details><summary>About this work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M12 3v18"/></svg></summary><div class="prose"><p>Relentlines: Through the window of the past ARTSPACE Mackay, Queensland, Australia, 2024</p><p>Prabu employs the technique of traditional batik tulis to create large-scale hand dyed textile works as a vessel for storytelling and connecting with his ancestry. His animated designs are informed by Indonesian folklore and legends, represented through drawings of hybrid figures, mythological beings and contemporary refiguring of traditional Indonesian motifs and symbols.</p></div></details>
+  </section>
+  <section id="series4" class="series">
+    <div class="series-info"><div><h2>Mangaranto</h2><p>Crary Art Gallery · Warren, Pennsylvania, USA · 2023</p></div><div class="controls"><span class="measure" aria-live="polite"><b>01</b> / 17</span><button type="button" class="back" aria-label="Previous image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button type="button" class="ahead" aria-label="Next image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div></div>
+    <div class="rail" aria-label="Mangaranto" role="group">
+        <a class="tile" href="images/crary%20%281%29.JPG" data-description="Mangaranto · 1 of 17" aria-haspopup="dialog"><img width="723" height="1280" style="--ratio:723/1280" data-src="media/batik-55.webp" alt="Mangaranto · 1 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%282%29.jpg" data-description="Mangaranto · 2 of 17" aria-haspopup="dialog"><img width="833" height="1280" style="--ratio:833/1280" data-src="media/batik-56.webp" alt="Mangaranto · 2 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%283%29.jpg" data-description="Mangaranto · 3 of 17" aria-haspopup="dialog"><img width="726" height="1280" style="--ratio:726/1280" data-src="media/batik-57.webp" alt="Mangaranto · 3 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%284%29.jpg" data-description="Mangaranto · 4 of 17" aria-haspopup="dialog"><img width="962" height="1280" style="--ratio:962/1280" data-src="media/batik-58.webp" alt="Mangaranto · 4 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%285%29.jpg" data-description="Mangaranto · 5 of 17" aria-haspopup="dialog"><img width="930" height="1280" style="--ratio:930/1280" data-src="media/batik-59.webp" alt="Mangaranto · 5 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%286%29.jpg" data-description="Mangaranto · 6 of 17" aria-haspopup="dialog"><img width="984" height="1280" style="--ratio:984/1280" data-src="media/batik-60.webp" alt="Mangaranto · 6 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%287%29.jpg" data-description="Mangaranto · 7 of 17" aria-haspopup="dialog"><img width="707" height="1280" style="--ratio:707/1280" data-src="media/batik-61.webp" alt="Mangaranto · 7 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%288%29.jpg" data-description="Mangaranto · 8 of 17" aria-haspopup="dialog"><img width="1014" height="1280" style="--ratio:1014/1280" data-src="media/batik-62.webp" alt="Mangaranto · 8 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%289%29.jpg" data-description="Mangaranto · 9 of 17" aria-haspopup="dialog"><img width="708" height="1280" style="--ratio:708/1280" data-src="media/batik-63.webp" alt="Mangaranto · 9 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%2810%29.jpg" data-description="Mangaranto · 10 of 17" aria-haspopup="dialog"><img width="720" height="1280" style="--ratio:720/1280" data-src="media/batik-64.webp" alt="Mangaranto · 10 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%2811%29.jpg" data-description="Mangaranto · 11 of 17" aria-haspopup="dialog"><img width="685" height="1280" style="--ratio:685/1280" data-src="media/batik-65.webp" alt="Mangaranto · 11 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%2812%29.jpg" data-description="Mangaranto · 12 of 17" aria-haspopup="dialog"><img width="716" height="1280" style="--ratio:716/1280" data-src="media/batik-66.webp" alt="Mangaranto · 12 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%2813%29.jpg" data-description="Mangaranto · 13 of 17" aria-haspopup="dialog"><img width="1031" height="1280" style="--ratio:1031/1280" data-src="media/batik-67.webp" alt="Mangaranto · 13 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%2814%29.jpg" data-description="Mangaranto · 14 of 17" aria-haspopup="dialog"><img width="711" height="1280" style="--ratio:711/1280" data-src="media/batik-68.webp" alt="Mangaranto · 14 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%2815%29.jpg" data-description="Mangaranto · 15 of 17" aria-haspopup="dialog"><img width="710" height="1280" style="--ratio:710/1280" data-src="media/batik-69.webp" alt="Mangaranto · 15 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%2816%29.jpg" data-description="Mangaranto · 16 of 17" aria-haspopup="dialog"><img width="724" height="1280" style="--ratio:724/1280" data-src="media/batik-70.webp" alt="Mangaranto · 16 of 17" decoding="async"></a>
+        <a class="tile" href="images/crary%20%2817%29.jpg" data-description="Mangaranto · 17 of 17" aria-haspopup="dialog"><img width="714" height="1280" style="--ratio:714/1280" data-src="media/batik-71.webp" alt="Mangaranto · 17 of 17" decoding="async"></a>
     </div>
-    <div class="series-block">
-
-        <div class="series-header">
-            <h2><i>"Mangaranto"</i> In Time All Are Together,</h2>
-            <p>
-                Crary Art Gallery, Warren, PA, USA, 2023
-            </p>
-            <p>Love beyond traditions-drawing batik with wax and synthetic dyes, textile paint, charcoal on primis
-                grade A fabric-200cm x 110cm (2pcs)</p>
-        </div>
-
-        <div class="series-slider" id="series4" data-series="series4">
-            <img src="images/crary (1).JPG" role="button" tabindex="0" alt="Mangaranto · 1" loading="lazy">
-            <img src="images/crary (2).jpg" role="button" tabindex="0" alt="Mangaranto · 2" loading="lazy">
-            <img src="images/crary (3).jpg" role="button" tabindex="0" alt="Mangaranto · 3" loading="lazy">
-            <img src="images/crary (4).jpg" role="button" tabindex="0" alt="Mangaranto · 4" loading="lazy">
-            <img src="images/crary (5).jpg" role="button" tabindex="0" alt="Mangaranto · 5" loading="lazy">
-            <img src="images/crary (6).jpg" role="button" tabindex="0" alt="Mangaranto · 6" loading="lazy">
-            <img src="images/crary (7).jpg" role="button" tabindex="0" alt="Mangaranto · 7" loading="lazy">
-            <img src="images/crary (8).jpg" role="button" tabindex="0" alt="Mangaranto · 8" loading="lazy">
-            <img src="images/crary (9).jpg" role="button" tabindex="0" alt="Mangaranto · 9" loading="lazy">
-            <img src="images/crary (10).jpg" role="button" tabindex="0" alt="Mangaranto · 10" loading="lazy">
-            <img src="images/crary (11).jpg" role="button" tabindex="0" alt="Mangaranto · 11" loading="lazy">
-            <img src="images/crary (12).jpg" role="button" tabindex="0" alt="Mangaranto · 12" loading="lazy">
-            <img src="images/crary (13).jpg" role="button" tabindex="0" alt="Mangaranto · 13" loading="lazy">
-            <img src="images/crary (14).jpg" role="button" tabindex="0" alt="Mangaranto · 14" loading="lazy">
-            <img src="images/crary (15).jpg" role="button" tabindex="0" alt="Mangaranto · 15" loading="lazy">
-            <img src="images/crary (16).jpg" role="button" tabindex="0" alt="Mangaranto · 16" loading="lazy">
-            <img src="images/crary (17).jpg" role="button" tabindex="0" alt="Mangaranto · 17" loading="lazy">
-
-        </div>
-
-        <span class="series-meta">
-            <h5> MANGARANTO
-                In Time All Are together
-
-                The story of migrating traditions from the Batak (Toba) tribe people. Reaching their dreams and hope to
-                be a better person/family in their new place (Province, Island, region). Then, as diaspora, they will
-                collided with other tribes, culture and variety of thing. Finally, they got their minds into a
-                culmination of harmony and peace.</h5>
-
-        </span>
-
-
+    
+    <details><summary>About this work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M12 3v18"/></svg></summary><div class="prose"><p>&quot;Mangaranto&quot; In Time All Are Together, Crary Art Gallery, Warren, PA, USA, 2023 Love beyond traditions-drawing batik with wax and synthetic dyes, textile paint, charcoal on primis grade A fabric-200cm x 110cm (2pcs)</p><p>MANGARANTO In Time All Are together The story of migrating traditions from the Batak (Toba) tribe people. Reaching their dreams and hope to be a better person/family in their new place (Province, Island, region). Then, as diaspora, they will collided with other tribes, culture and variety of thing. Finally, they got their minds into a culmination of harmony and peace.</p></div></details>
+  </section>
+  <section id="series5" class="series">
+    <div class="series-info"><div><h2>Flowing Lifelines</h2><p>Broken Hill City Art Gallery · Australia · 2022</p></div><div class="controls"><span class="measure" aria-live="polite"><b>01</b> / 20</span><button type="button" class="back" aria-label="Previous image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button type="button" class="ahead" aria-label="Next image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div></div>
+    <div class="rail" aria-label="Flowing Lifelines" role="group">
+        <a class="tile" href="images/broken%20hill%20%281%29.JPG" data-description="Flowing Lifelines · 1 of 20" aria-haspopup="dialog"><img width="737" height="1280" style="--ratio:737/1280" data-src="media/batik-72.webp" alt="Flowing Lifelines · 1 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%282%29.JPG" data-description="Flowing Lifelines · 2 of 20" aria-haspopup="dialog"><img width="999" height="1280" style="--ratio:999/1280" data-src="media/batik-73.webp" alt="Flowing Lifelines · 2 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%283%29.JPG" data-description="Flowing Lifelines · 3 of 20" aria-haspopup="dialog"><img width="576" height="1280" style="--ratio:576/1280" data-src="media/batik-74.webp" alt="Flowing Lifelines · 3 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%284%29.jpg" data-description="Flowing Lifelines · 4 of 20" aria-haspopup="dialog"><img width="853" height="1280" style="--ratio:853/1280" data-src="media/batik-75.webp" alt="Flowing Lifelines · 4 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%285%29.JPG" data-description="Flowing Lifelines · 5 of 20" aria-haspopup="dialog"><img width="602" height="1280" style="--ratio:602/1280" data-src="media/batik-76.webp" alt="Flowing Lifelines · 5 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%286%29.JPG" data-description="Flowing Lifelines · 6 of 20" aria-haspopup="dialog"><img width="723" height="1280" style="--ratio:723/1280" data-src="media/batik-77.webp" alt="Flowing Lifelines · 6 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%287%29.jpg" data-description="Flowing Lifelines · 7 of 20" aria-haspopup="dialog"><img width="833" height="1280" style="--ratio:833/1280" data-src="media/batik-78.webp" alt="Flowing Lifelines · 7 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%288%29.jpg" data-description="Flowing Lifelines · 8 of 20" aria-haspopup="dialog"><img width="782" height="1280" style="--ratio:782/1280" data-src="media/batik-79.webp" alt="Flowing Lifelines · 8 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%289%29.jpg" data-description="Flowing Lifelines · 9 of 20" aria-haspopup="dialog"><img width="814" height="1280" style="--ratio:814/1280" data-src="media/batik-80.webp" alt="Flowing Lifelines · 9 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%2810%29.jpg" data-description="Flowing Lifelines · 10 of 20" aria-haspopup="dialog"><img width="872" height="1280" style="--ratio:872/1280" data-src="media/batik-81.webp" alt="Flowing Lifelines · 10 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%2811%29.jpg" data-description="Flowing Lifelines · 11 of 20" aria-haspopup="dialog"><img width="709" height="1280" style="--ratio:709/1280" data-src="media/batik-82.webp" alt="Flowing Lifelines · 11 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%2812%29.JPG" data-description="Flowing Lifelines · 12 of 20" aria-haspopup="dialog"><img width="1280" height="1070" style="--ratio:1280/1070" data-src="media/batik-83.webp" alt="Flowing Lifelines · 12 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%2813%29.JPG" data-description="Flowing Lifelines · 13 of 20" aria-haspopup="dialog"><img width="1600" height="788" style="--ratio:1600/788" data-src="media/batik-84.webp" alt="Flowing Lifelines · 13 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%2814%29.jpg" data-description="Flowing Lifelines · 14 of 20" aria-haspopup="dialog"><img width="965" height="1280" style="--ratio:965/1280" data-src="media/batik-85.webp" alt="Flowing Lifelines · 14 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%2815%29.JPG" data-description="Flowing Lifelines · 15 of 20" aria-haspopup="dialog"><img width="979" height="1280" style="--ratio:979/1280" data-src="media/batik-86.webp" alt="Flowing Lifelines · 15 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%2816%29.JPG" data-description="Flowing Lifelines · 16 of 20" aria-haspopup="dialog"><img width="734" height="1280" style="--ratio:734/1280" data-src="media/batik-87.webp" alt="Flowing Lifelines · 16 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%2817%29.JPG" data-description="Flowing Lifelines · 17 of 20" aria-haspopup="dialog"><img width="713" height="1280" style="--ratio:713/1280" data-src="media/batik-88.webp" alt="Flowing Lifelines · 17 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%2818%29.jpg" data-description="Flowing Lifelines · 18 of 20" aria-haspopup="dialog"><img width="1280" height="1063" style="--ratio:1280/1063" data-src="media/batik-89.webp" alt="Flowing Lifelines · 18 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%2819%29.JPG" data-description="Flowing Lifelines · 19 of 20" aria-haspopup="dialog"><img width="1280" height="712" style="--ratio:1280/712" data-src="media/batik-90.webp" alt="Flowing Lifelines · 19 of 20" decoding="async"></a>
+        <a class="tile" href="images/broken%20hill%20%2820%29.JPG" data-description="Flowing Lifelines · 20 of 20" aria-haspopup="dialog"><img width="618" height="1280" style="--ratio:618/1280" data-src="media/batik-91.webp" alt="Flowing Lifelines · 20 of 20" decoding="async"></a>
     </div>
-    <div class="series-block">
+    
+    <details><summary>About this work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M12 3v18"/></svg></summary><div class="prose"><p>FLOWING LIFELINES Broken Hill City Art Gallery, NSW, Australia. 2022 Reconnecting the memories from the spice trades based on the historical sites between Indonesia (Bugis- Makassar tribes) and Australia (Yolngu Aboriginal, Northern Territory) drawing batik with synthetic dyes on fabric (Private Collection)</p><p>Indonesia has a long relationship with Australia from a historical, social, economic and cultural exchange perspective. One of the histories that I read which even before the Australian continent was discovered by James Cook in 1770, Indonesian Makassar sailors had long sailed to the continent to trade with Aboriginal tribes (70 years earlier). On the other hand, Broken Hill is also an area that is a critical part of the arrival of Muslim traders from various countries such as Afghanistan, Egypt, Turkey and Pakistan. These traders with camels as their mounts had contributed greatly to the running of the Australian economy at that time. This is what makes me want to be part of the history of kinship that can be produced through works of art. My idea is combining the past stories to the present called “The reminiscent lines”. What was happened before can actually happening again today with different people and time. What was going on in Broken Hill in few decades before it can be lift up again today and how it’s really impact to us as a person who lived in this time.</p><p>The works that I have created are a combination of drawings with hand-written batik, which is the original culture from Java in Indonesia. I called it as “drawing batik” which I continued to develop and process day by day. It also have brought me got a golden opportunity to be able to made my solo exhibition at 16Albermarle Project Space, Sydney and an arts residency at ATW (Australian Tapestry Workshop) Melbourne from last February to March 2020. My artworks have a lot to do with historical stories, narrative, folklore, urban legend and satire. The strength of the lines of the batik that I created is a way for me into the doors of history of the past and its correlation with what is actually happening today. This is very important, considering that we can provide knowledge for the nation&#x27;s successors, students, and local residents to get to know the history of their own region through my contemporary drawing batik artwork.</p><p>I will also make a batik tulis (hand-drawn batik) workshop that can be taught to children, students and the local community. Hand-drawn batik is a traditional art that has survived to this day and it would be great if we took part in preserving it together and teaching it to anyone. The theme for the workshop was &quot;Re-reading Broken Hill through simple hand-drawn batik&quot;. We can create Broken Hill landscapes, plants, animals and so on. This will reinforce the history or other forms of Broken Hill through hand-drawn batik art.</p><p>The number of works that I will exhibit is around 15 drawing batik on silk cotton, satin, polyester cotton and silk. The sizes I usually use for these fabrics range from 100 cm to 300 cm. The display of batik drawings is easy to hang but perhaps the challenge requires for the high sealing. However, this can still be overcome by shortening the size of the work. Another work that I brought was drawing murals that I could do there. The theme of this mural work is about the relationship between ourselves and the city where we were born and then can have a big impact globally.</p><p>Even I am not from Broken Hill, I just feels like this place have lots of story with humble local community, sightseeing views and I want to be part of it with my drawing batik artworks.</p></div></details>
+  </section>
 
-        <div class="series-header">
-            <h2>FLOWING LIFELINES</h2>
-            <p>
-                Broken Hill City Art Gallery,
+</main>
+<footer class="wrap">
+  <div><a class="wordmark" href="index.html">Dias Prabu</a><span>Yogyakarta, Indonesia</span></div>
+  <div class="footer-links"><a class="text-link" href="PORTFOLIO%20DIAS%20PRABU.pdf">Portfolio &amp; CV (PDF)<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="contact.html">Contact<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="#top">Back to top<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div>
+</footer>
 
-                NSW, Australia. 2022
-            </p>
-            <p>Reconnecting the memories from the spice trades based on the historical sites between
-            <p><i>Indonesia (Bugis-
-                    Makassar tribes)<i> and Australia <i>(Yolngu Aboriginal, Northern Territory)</p>
-            <h4>drawing batik with synthetic dyes on fabric</h4>
-            <h6>(Private Collection)</h6>
-        </div>
-
-        <div class="series-slider" id="series5" data-series="series5">
-            <img src="images/broken hill (1).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 1" loading="lazy">
-            <img src="images/broken hill (2).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 2" loading="lazy">
-            <img src="images/broken hill (3).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 3" loading="lazy">
-            <img src="images/broken hill (4).jpg" role="button" tabindex="0" alt="Flowing Lifelines · 4" loading="lazy">
-            <img src="images/broken hill (5).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 5" loading="lazy">
-            <img src="images/broken hill (6).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 6" loading="lazy">
-            <img src="images/broken hill (7).jpg" role="button" tabindex="0" alt="Flowing Lifelines · 7" loading="lazy">
-            <img src="images/broken hill (8).jpg" role="button" tabindex="0" alt="Flowing Lifelines · 8" loading="lazy">
-            <img src="images/broken hill (9).jpg" role="button" tabindex="0" alt="Flowing Lifelines · 9" loading="lazy">
-            <img src="images/broken hill (10).jpg" role="button" tabindex="0" alt="Flowing Lifelines · 10" loading="lazy">
-            <img src="images/broken hill (11).jpg" role="button" tabindex="0" alt="Flowing Lifelines · 11" loading="lazy">
-            <img src="images/broken hill (12).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 12" loading="lazy">
-            <img src="images/broken hill (13).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 13" loading="lazy">
-            <img src="images/broken hill (14).jpg" role="button" tabindex="0" alt="Flowing Lifelines · 14" loading="lazy">
-            <img src="images/broken hill (15).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 15" loading="lazy">
-            <img src="images/broken hill (16).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 16" loading="lazy">
-            <img src="images/broken hill (17).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 17" loading="lazy">
-            <img src="images/broken hill (18).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 18" loading="lazy">
-            <img src="images/broken hill (19).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 19" loading="lazy">
-            <img src="images/broken hill (20).JPG" role="button" tabindex="0" alt="Flowing Lifelines · 20" loading="lazy">
-
-
-        </div>
-
-        <span class="series-meta">
-
-            <h5>
-                <p>Indonesia has a long relationship with Australia from a historical, social, economic and cultural
-                    exchange perspective. One of the histories that I read which even before the Australian continent
-                    was
-                    discovered by James Cook in 1770, Indonesian Makassar sailors had long sailed to the continent to
-                    trade
-                    with Aboriginal tribes (70 years earlier). On the other hand, Broken Hill is also an area that is a
-                    critical part of the arrival of Muslim traders from various countries such as Afghanistan, Egypt,
-                    Turkey
-                    and Pakistan. These traders with camels as their mounts had contributed greatly to the running of
-                    the
-                    Australian economy at that time. This is what makes me want to be part of the history of kinship
-                    that
-                    can be produced through works of art. My idea is combining the past stories to the present called
-                    “The
-                    reminiscent lines”. What was happened before can actually happening again today with different
-                    people
-                    and time. What was going on in Broken Hill in few decades before it can be lift up again today and
-                    how
-                    it’s really impact to us as a person who lived in this time.
-                </p>
-                <p>The works that I have created are a combination of drawings with hand-written batik, which is the
-                    original culture from Java in Indonesia. I called it as “drawing batik” which I continued to develop
-                    and
-                    process day by day. It also have brought me got a golden opportunity to be able to made my solo
-                    exhibition at 16Albermarle Project Space, Sydney and an arts residency at ATW (Australian Tapestry
-                    Workshop) Melbourne from last February to March 2020. My artworks have a lot to do with historical
-                    stories, narrative, folklore, urban legend and satire. The strength of the lines of the batik that I
-                    created is a way for me into the doors of history of the past and its correlation with what is
-                    actually
-                    happening today. This is very important, considering that we can provide knowledge for the nation's
-                    successors, students, and local residents to get to know the history of their own region through my
-                    contemporary drawing batik artwork.
-                </p>
-                <p>I will also make a batik tulis (hand-drawn batik) workshop that can be taught to children, students
-                    and
-                    the local community. Hand-drawn batik is a traditional art that has survived to this day and it
-                    would be
-                    great if we took part in preserving it together and teaching it to anyone. The theme for the
-                    workshop
-                    was "Re-reading Broken Hill through simple hand-drawn batik". We can create Broken Hill landscapes,
-                    plants, animals and so on. This will reinforce the history or other forms of Broken Hill through
-                    hand-drawn batik art.
-                </p>
-                <p>The number of works that I will exhibit is around 15 drawing batik on silk cotton, satin, polyester
-                    cotton and silk. The sizes I usually use for these fabrics range from 100 cm to 300 cm. The display
-                    of
-                    batik drawings is easy to hang but perhaps the challenge requires for the high sealing. However,
-                    this
-                    can still be overcome by shortening the size of the work. Another work that I brought was drawing
-                    murals
-                    that I could do there. The theme of this mural work is about the relationship between ourselves and
-                    the
-                    city where we were born and then can have a big impact globally.
-                </p>
-                <p>Even I am not from Broken Hill, I just feels like this place have lots of story with humble local
-                    community, sightseeing views and I want to be part of it with my drawing batik artworks.
-            </h5>
-            </p>
-
-        </span>
-
-
-    </div>
-    <!-- ===== LIGHTBOX ===== -->
-
-
-    <dialog class="viewer" aria-label="Artwork viewer">
-  <img alt="">
-  <div>
-    <button class="prev" aria-label="Previous artwork">‹</button>
-    <span aria-live="polite"></span>
-    <button class="next" aria-label="Next artwork">›</button>
-    <button class="close" aria-label="Close">×</button>
+<dialog class="viewer" aria-label="Artwork viewer">
+  <div class="viewer-bar">
+    <a class="original" href="#" target="_blank" rel="noopener">Full resolution <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button type="button" class="enlarge" aria-label="Toggle zoom"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M15 4h5v5m0 6v5h-5M9 20H4v-5"/></svg></button><button type="button" class="dismiss" aria-label="Close viewer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
   </div>
+  <div class="stage"><img alt=""></div>
+  <div class="viewer-caption"><span aria-live="polite"></span><div class="controls"><span class="measure" aria-live="polite"><b>01</b> / 01</span><button type="button" class="back" aria-label="Previous image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button type="button" class="ahead" aria-label="Next image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div></div>
 </dialog>
-<script src="viewer.js"></script>
+<script defer src="viewer.js"></script>
 </body>
 </html>

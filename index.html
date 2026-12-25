@@ -1,89 +1,104 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dias Prabu | Contemporary Batik Artist</title>
-<link rel="icon" href="favicon.png">
-<meta property="og:title" content="Dias Prabu | Contemporary Batik Artist">
-<meta property="og:image" content="https://diasprabu.online/covers/1.webp">
-<meta property="og:type" content="website">
-<script type="application/ld+json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dias Prabu | Contemporary Batik Artist</title>
+  <meta name="description" content="Explore the batik installations, murals and works on paper of Indonesian artist Dias Prabu.">
+  <link rel="canonical" href="https://diasprabu.online/">
+  <meta property="og:title" content="Dias Prabu | Contemporary Batik Artist">
+  <meta property="og:image" content="https://diasprabu.online/covers/1.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="navigation.js"></script>
+  <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Dias Prabu","jobTitle":"Visual Artist","url":"https://diasprabu.online/"}
 </script>
-<meta name="description" content="Explore the batik installations, murals and works on paper of Indonesian artist Dias Prabu.">
-<link rel="canonical" href="https://diasprabu.online/">
-<link rel="stylesheet" href="portfolio.css">
 </head>
-<body class="home">
-<nav class="site-nav" aria-label="Main">
-  <a class="brand" href="index.html">Dias Prabu</a>
-  <button type="button" hidden aria-expanded="false" aria-controls="site-links">Menu</button>
-  <div id="site-links">
-    <a href="index.html#works">Works</a>
-    <a href="exhibitions.html">Exhibitions</a>
-    <a href="residencies.html">Residencies</a>
-    <a href="gallery-collaboration.html">Projects</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </div>
-</nav>
-<script src="navigation.js" defer></script>
-
-<main>
-  <section class="intro">
-    <div>
-      <span class="kicker">Yogyakarta, Indonesia</span>
-      <h1>Dias <em>Prabu</em></h1>
-      <p>Contemporary batik artist &amp; visual storyteller</p>
-      <a class="cta" href="#works">Explore works ↓</a>
+<body class="home" id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <nav class="wrap main-nav" aria-label="Main">
+    <a class="wordmark" href="index.html">Dias Prabu</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="links" hidden>Menu <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h20M2 16h20"/></svg></button>
+    <div id="links">
+      <a href="index.html#works">Works</a>
+      <a href="exhibitions.html">Exhibitions</a>
+      <a href="residencies.html">Residencies</a>
+      <a href="gallery-collaboration.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
-    <a href="gallery-batik.html#series5">
-      <img src="covers/1.webp" alt="Dark figures and animals against gold in Flowing Lifelines" fetchpriority="high">
-      <span class="credit">Flowing Lifelines <span>View series</span></span>
+  </nav>
+</header>
+<main class="wrap" id="content">
+
+  <div class="intro">
+    <h1>Dias <em>Prabu</em></h1>
+    <div><p>Contemporary batik artist <br>&amp; visual storyteller</p><span class="label">Yogyakarta, Indonesia</span></div>
+  </div>
+  <section class="featured" aria-label="Featured works">
+    <a class="slide" href="gallery-batik.html#series5" >
+      <img width="1600" height="788" src="media/batik-84.webp" alt="Dark human and animal figures across a golden field of batik" fetchpriority="high">
+      <span class="legend"><em>Flowing Lifelines</em><span>2022</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
     </a>
+    <a class="slide" href="gallery-batik.html#series1" hidden>
+      <img width="1600" height="1067" data-src="media/batik-01.webp" alt="A suspended black and red batik unfurls through the gallery" >
+      <span class="legend"><em>Waiting Era after Era</em><span>2025</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    </a>
+    <a class="slide" href="gallery-mural.html#oyod-lalang" hidden>
+      <img width="1515" height="1138" data-src="projects/oyod-lalang.webp" alt="A golden branch growing from a cluster of figures above streams of blue and green" >
+      <span class="legend"><em>Oyod Lalang</em><span>2026</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    </a>
+    <a class="slide" href="gallery-collaboration.html" hidden>
+      <img width="1280" height="721" data-src="media/collaboration-02.webp" alt="Illustrations projected across a curved wall behind the audience" >
+      <span class="legend"><em>Theatre of Memories</em><span>2025</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    </a>
+    <div class="controls"><span class="measure" aria-live="polite"><b>01</b> / 04</span><button type="button" class="back" aria-label="Previous image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button type="button" class="ahead" aria-label="Next image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div>
   </section>
   <section id="works">
-    <div class="section-title"><h2>Selected Works</h2></div>
-    <div class="works">
-      <a href="gallery-batik.html">
-        <img src="covers/0.webp" loading="lazy" alt="Waiting Era after Era">
-        <h3>Waiting Era after Era</h3>
-        <small>Batik series</small>
-      </a>
-      <a href="gallery-mural.html#oyod-lalang">
-        <img class="oyod-cover" src="projects/oyod-lalang.webp" loading="lazy" alt="A golden branch grows from a cluster of human figures above blue and green streams.">
-        <h3>Oyod Lalang</h3>
-        <small>Mural · Abu Dhabi, 2026</small>
-      </a>
-      <a href="gallery-collaboration.html">
-        <img src="covers/4.webp" loading="lazy" alt="Theatre of Memories">
-        <h3>Theatre of Memories</h3>
-        <small>Collaboration · Kultura Collectiva</small>
-      </a>
-      <a href="gallery-paper.html">
-        <img src="covers/3.webp" loading="lazy" alt="The Mother Spirit">
-        <h3>The Mother Spirit</h3>
-        <small>Works on paper</small>
-      </a>
+    <div class="section-head"><h2>Selected <em>Works</em></h2><a class="text-link" href="gallery-batik.html">Batik series<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="works">    <a class="work" href="gallery-batik.html">
+      <div><img width="1600" height="1067" src="media/batik-01.webp" loading="lazy" alt="Waiting Era after Era"></div>
+      <h3>Waiting Era after Era<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><span class="label">Batik series</span>
+    </a>
+    <a class="work" href="gallery-mural.html#oyod-lalang">
+      <div><img width="1515" height="1138" src="projects/oyod-lalang.webp" loading="lazy" alt="Oyod Lalang"></div>
+      <h3>Oyod Lalang<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><span class="label">Murals</span>
+    </a>
+    <a class="work" href="gallery-collaboration.html">
+      <div><img width="1280" height="853" src="media/collaboration-01.webp" loading="lazy" alt="Theatre of Memories"></div>
+      <h3>Theatre of Memories<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><span class="label">Collaborations</span>
+    </a>
+    <a class="work" href="gallery-paper.html">
+      <div><img width="1280" height="889" src="media/paper-01.webp" loading="lazy" alt="The Mother Spirit"></div>
+      <h3>The Mother Spirit<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><span class="label">Works on paper</span>
+    </a>
     </div>
   </section>
-  <section id="projects" aria-labelledby="recent-title">
-    <div class="section-title"><h2 id="recent-title">Recent Projects</h2></div>
+  <section id="projects">
+    <div class="section-head"><h2>Recent <em>Projects</em></h2><a class="text-link" href="exhibitions.html">Exhibitions<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+    
     <a class="event" id="ifo-center" href="exhibitions.html#ifo-center">
-      <span class="kicker">Solo exhibition · 2026</span>
+      <span class="label">Solo exhibition · 2026</span>
       <span><strong lang="sv">Mellan de försvinnande tiderna</strong>Ifö Center Konsthall · Bromölla, Sweden</span>
-    </a>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
     <a class="event" href="gallery-mural.html#oyod-lalang">
-      <span class="kicker">Mural commission · 2026</span>
+      <span class="label">Mural commission · 2026</span>
       <span><strong lang="jv">Oyod Lalang</strong>Abu Dhabi, United Arab Emirates</span>
-    </a>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
     <a class="event" id="rai" href="residencies.html#rai">
-      <span class="kicker">Artist residency · 2025–26</span>
+      <span class="label">Artist residency · 2025–26</span>
       <span><strong>RAi Residency</strong>Rizq Art Initiative · Abu Dhabi, United Arab Emirates</span>
-    </a>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+  
   </section>
 </main>
-<footer><a href="exhibitions.html">Exhibition history</a><a href="residencies.html">Residencies</a><a href="PORTFOLIO%20DIAS%20PRABU.pdf">Portfolio &amp; CV (PDF)</a><a href="contact.html">Contact</a></footer>
+<footer class="wrap">
+  <div><a class="wordmark" href="index.html">Dias Prabu</a><span>Yogyakarta, Indonesia</span></div>
+  <div class="footer-links"><a class="text-link" href="PORTFOLIO%20DIAS%20PRABU.pdf">Portfolio &amp; CV (PDF)<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="contact.html">Contact<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="#top">Back to top<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div>
+</footer>
+
 </body>
 </html>
