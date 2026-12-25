@@ -15,6 +15,9 @@ for (const section of document.querySelectorAll('.series-slider, .paper-gallery'
   items.forEach((item, position) => {
     item.onclick = () => {
       group = items;
+      for (const button of viewer.querySelectorAll('.prev, .next')) {
+        button.hidden = items.length === 1;
+      }
       index = position;
       show(0);
       viewer.showModal();

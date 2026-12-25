@@ -46,3 +46,47 @@ body:has(.viewer[open]){overflow:hidden}
 .viewer div{gap:6px}
 .viewer span{max-width:42vw;font-size:13px}
 }
+
+/* Exhibition and residency notes */
+.project-spread,.commission {
+  display:grid;
+  align-items:start;
+  gap:5vw;
+  padding-bottom:5vw;
+}
+.project-spread {grid-template-columns: minmax(0, 2fr) minmax(0, 3fr)}
+.poster img {height:auto}
+.poster span {display:block;margin-top:12px;color:#655c51;font-size:14px}
+.project-spread article {max-width:660px;scroll-margin:2rem}
+.project-spread article + article {margin-top:36px;padding-top:32px;border-top:1px solid #bcb6aa}
+.project-spread h3,.commission h2 {font:normal clamp(34px,3.5vw,64px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:14px 0}
+.project-spread h4 {font:normal 24px/1.2 Georgia,serif;margin:24px 0 10px}
+.project-spread p,.commission p {font:17px/1.6 Arial,sans-serif;max-width:60ch;margin:0 0 16px}
+.project-spread .venue {color:#695c51;font-size:16px}
+.project-spread article a,.about-text a {color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+.home img.oyod-cover {object-position:center 49%}
+
+/* Preserve the full width of the painting on the mural page. */
+.commission {margin:3vw 5vw 0;grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr);align-items:center;border-bottom:1px solid #555;scroll-margin:2rem}
+.commission .series-slider {padding:0}
+.commission .series-slider img {width:100%;max-width:100%;height:auto;cursor:zoom-in}
+.commission .series-slider img:hover {transform:none}
+.commission span,.commission dt {color:#e6bb96;letter-spacing:.12em;text-transform:uppercase;font:12px/1.6 Arial,sans-serif}
+.commission dt {margin:18px 0 4px}
+.commission dd {line-height:1.55;color:#ddd}
+.commission img:focus-visible {outline:3px solid #fff;outline-offset:-5px}
+@media(max-width:840px) {
+  .project-spread,.commission {grid-template-columns:1fr;gap:32px;padding-bottom:48px}
+  .poster {width:min(100%,360px);margin:auto}
+  .commission {margin-top:28px}
+  .project-spread h3 {overflow-wrap:anywhere}
+}
+.home .project-link {
+  display:block;
+  width:fit-content;
+  margin-top:20px;
+  font-size:15px;
+  color:var(--rust);
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
