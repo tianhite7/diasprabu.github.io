@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -150,16 +150,24 @@
             }
         }
     </style>
+<meta name="description" content="Murals by Dias Prabu featuring Jiwa Nusantara-Raga Berdiaspora.">
+<link rel="canonical" href="https://diasprabu.online/gallery-mural.html">
+<link rel="stylesheet" href="portfolio.css">
 </head>
 
 <body>
+<nav class="site-nav" aria-label="Main">
+  <a class="brand" href="index.html">Dias Prabu</a>
+  <div><a href="index.html#works">Works</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+</nav>
+<h1 class="gallery-title">Murals</h1>
 
     <!-- ===== SERIES 1 ===== -->
 
     <div class="series-block">
 
         <div class="series-header">
-            <h2>JIWA NUSANTARA-RAGA BERDIASPORA <h2>
+            <h2>JIWA NUSANTARA-RAGA BERDIASPORA </h2>
                     <h2> <i>The story of spice trades relationship between Indonesia (Bugis and Makassar tribes) and
                             (The
                             Aboriginal Yolgnu from Arnhem Land NT, Australia)</i> </h2>
@@ -168,23 +176,18 @@
                     </p>
         </div>
 
-        <div class="series-slider" data-series="series1">
+        <div class="series-slider" id="series1" data-series="series1">
 
-            <img src="images/mural (1).jpg" data-caption="Narasi Alam I · Batik Kontemporer 2022"
-                onclick="openLightbox('series1',0)">
+            <img src="covers/2.webp" data-full="images/mural (1).jpg" role="button" tabindex="0" alt="Jiwa Nusantara-Raga Berdiaspora · 1" loading="eager">
 
-            <img src="images/mural (2).jpg" data-caption="Narasi Alam II · Batik Kontemporer 2022"
-                onclick="openLightbox('series1',1)">
+            <img src="images/mural (2).jpg" role="button" tabindex="0" alt="Jiwa Nusantara-Raga Berdiaspora · 2" loading="lazy">
 
-            <img src="images/mural (3).jpg" data-caption="Narasi Alam III · Batik Kontemporer 2023"
-                onclick="openLightbox('series1',2)">
+            <img src="images/mural (3).jpg" role="button" tabindex="0" alt="Jiwa Nusantara-Raga Berdiaspora · 3" loading="lazy">
 
 
-            <img src="images/mural (4).jpg" data-caption="Narasi Alam I · Batik Kontemporer 2022"
-                onclick="openLightbox('series1',3)">
+            <img src="images/mural (4).jpg" role="button" tabindex="0" alt="Jiwa Nusantara-Raga Berdiaspora · 4" loading="lazy">
 
-            <img src="images/mural (6).jpg" data-caption="Narasi Alam II · Batik Kontemporer 2022"
-                onclick="openLightbox('series1',4)">
+            <img src="images/mural (6).jpg" role="button" tabindex="0" alt="Jiwa Nusantara-Raga Berdiaspora · 5" loading="lazy">
 
 
         </div>
@@ -209,8 +212,8 @@
             <p></p>
         </div>
 
-        <div class="series-slider" data-series="series2">
-            <img src="images/mural bega.jpg" onclick="openLightbox('series2',0)">
+        <div class="series-slider" id="series2" data-series="series2">
+            <img src="images/mural bega.jpg" role="button" tabindex="0" alt="From Jogja to Bega · 1" loading="lazy">
 
         </div>
         <span class="series-meta">
@@ -228,186 +231,15 @@
     </div>
     <!-- ===== LIGHTBOX ===== -->
 
-    <div id="lightbox">
-
-        <button id="prevBtn" onclick="prevImage()">&#10094;</button>
-
-        <img id="lightbox-img">
-
-        <button id="nextBtn" onclick="nextImage()">&#10095;</button>
-
-    </div>
-    <div id="lightbox">
-
-        <button id="prevBtn" onclick="prevImage()">&#10094;</button>
-
-        <div class="lightbox-content">
-            <img id="lightbox-img">
-
-            <!-- CAPTION DI SINI -->
-            <div id="lightbox-caption"></div>
-        </div>
-
-        <button id="nextBtn" onclick="nextImage()">&#10095;</button>
-
-    </div>
-
-
-
-    <script>
-
-        const lightbox = document.getElementById("lightbox");
-        const img = document.getElementById("lightbox-img");
-        const prevBtn = document.getElementById("prevBtn");
-        const nextBtn = document.getElementById("nextBtn");
-
-        let currentSeries = [];
-        let currentCaptions = [];
-        let currentIndex = 0;
-        let startX = 0;
-        let scale = 1;
-
-        /* OPEN */
-
-        function openLightbox(seriesName, index) {
-
-            const series = document.querySelector(
-                `.series-slider[data-series="${seriesName}"]`
-            );
-
-            const imgs = [...series.querySelectorAll("img")];
-
-            currentSeries = imgs.map(i => i.src);
-            currentCaptions = imgs.map(i => i.dataset.caption);
-
-            currentIndex = index;
-
-            lightbox.style.display = "flex";
-
-            /* RESET SCALE BIAR FULL NORMAL */
-            scale = 1;
-            img.style.transform = "scale(1)";
-
-            showImage();
-        }
-
-
-
-        /* SHOW */
-
-        function showImage() {
-            img.src = currentSeries[currentIndex];
-            caption.innerText = currentCaptions[currentIndex];
-            const caption = document.getElementById("lightbox-caption");
-            caption.innerText = currentCaptions[currentIndex];
-            prevBtn.disabled = currentIndex === 0;
-            nextBtn.disabled = currentIndex === currentSeries.length - 1;
-
-        }
-
-        /* CLOSE */
-
-        lightbox.addEventListener("click", e => {
-            if (e.target === lightbox) {
-                lightbox.style.display = "none";
-            }
-        });
-
-        /* NEXT PREV */
-
-        function nextImage() {
-            if (currentIndex < currentSeries.length - 1) {
-                currentIndex++;
-                showImage();
-            }
-        }
-
-        function prevImage() {
-            if (currentIndex > 0) {
-                currentIndex--;
-                showImage();
-            }
-        }
-
-        /* SWIPE */
-
-        img.addEventListener("touchstart", e => {
-            startX = e.touches[0].clientX;
-        });
-
-        img.addEventListener("touchend", e => {
-            let diff = startX - e.changedTouches[0].clientX;
-            if (diff > 60) nextImage();
-            if (diff < -60) prevImage();
-        });
-
-        /* ZOOM */
-
-        img.addEventListener("wheel", e => {
-
-            e.preventDefault();
-
-            const zoomSpeed = 0.1;
-
-            if (e.deltaY < 0) {
-                scale += zoomSpeed;
-            } else {
-                scale -= zoomSpeed;
-            }
-
-            scale = Math.min(Math.max(scale, 0.3), 3);
-
-            img.style.transform = `scale(${scale})`;
-        });
-
-        /* SCROLL ZOOM (SMOOTH) */
-
-        img.addEventListener("wheel", e => {
-
-            e.preventDefault();
-
-            const zoomSpeed = 0.1;   // kecil = halus
-
-            if (e.deltaY < 0) {
-                scale += zoomSpeed;   // zoom in
-            } else {
-                scale -= zoomSpeed;   // zoom out
-            }
-
-            // batas aman
-            scale = Math.min(Math.max(scale, 1), 3);
-
-            img.style.transform = `scale(${scale})`;
-        });
-
-        /* KEYBOARD CONTROL */
-
-        document.addEventListener("keydown", e => {
-
-            // kalau lightbox belum terbuka → jangan ngapa-ngapain
-            if (lightbox.style.display !== "flex") return;
-
-            if (e.key === "Escape") {
-                lightbox.style.display = "none";
-            }
-
-            if (e.key === "ArrowRight") {
-                nextImage();
-            }
-
-            if (e.key === "ArrowLeft") {
-                prevImage();
-            }
-
-        });
-
-        
-
-
-
-    </script>
-
-
+    <dialog class="viewer" aria-label="Artwork viewer">
+  <img alt="">
+  <div>
+    <button class="prev" aria-label="Previous artwork">‹</button>
+    <span aria-live="polite"></span>
+    <button class="next" aria-label="Next artwork">›</button>
+    <button class="close" aria-label="Close">×</button>
+  </div>
+</dialog>
+<script src="viewer.js"></script>
 </body>
-
 </html>

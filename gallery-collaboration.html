@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -160,16 +160,24 @@
             border-color: #f2c94c;
         }
     </style>
+<meta name="description" content="Collaborations & Workshops by Dias Prabu featuring Theatre of Memories.">
+<link rel="canonical" href="https://diasprabu.online/gallery-collaboration.html">
+<link rel="stylesheet" href="portfolio.css">
 </head>
 
 <body>
+<nav class="site-nav" aria-label="Main">
+  <a class="brand" href="index.html">Dias Prabu</a>
+  <div><a href="index.html#works">Works</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+</nav>
+<h1 class="gallery-title">Collaborations &amp; Workshops</h1>
 
     <!-- ===== SERIES 1 ===== -->
 
     <div class="series-block">
 
         <div class="series-header">
-            <h2>IMMERSIVE ART PROJECT<h2>
+            <h2>IMMERSIVE ART PROJECT</h2>
                     <h2> <i>Theatre of Memories, by Dias Prabu with his collective KULTURA COLLECTIVA</i> Multi-Arts
                         Pavilion (MAP) mima, Lake Macquarie NSW, Australia, 2025</h2>
                     <p>
@@ -181,26 +189,26 @@
                     </p>
         </div>
 
-        <div class="series-slider" data-series="series1">
+        <div class="series-slider" id="series1" data-series="series1">
 
 
-            <img src="images/theatre 2 (2).jpg" data-caption="Theatre of memories" onclick="openLightbox('series1',0)">
+            <img src="covers/4.webp" data-full="images/theatre 2 (2).jpg" role="button" tabindex="0" alt="Theatre of Memories · 1" loading="eager">
 
-            <img src="images/theatre (2).jpg" data-caption="Theatre of memories" onclick="openLightbox('series1',1)">
+            <img src="images/theatre (2).jpg" role="button" tabindex="0" alt="Theatre of Memories · 2" loading="lazy">
 
-            <img src="images/theatre (3).jpg" data-caption="Theatre of memories" onclick="openLightbox('series1',2)">
+            <img src="images/theatre (3).jpg" role="button" tabindex="0" alt="Theatre of Memories · 3" loading="lazy">
 
 
-            <img src="images/theatre 1 (1).JPG" data-caption="Theatre of memories" onclick="openLightbox('series1',3)">
+            <img src="images/theatre 1 (1).JPG" role="button" tabindex="0" alt="Theatre of Memories · 4" loading="lazy">
 
-            <img src="images/theatre 1 (2).JPG" data-caption="Theatre of memories" onclick="openLightbox('series1',4)">
+            <img src="images/theatre 1 (2).JPG" role="button" tabindex="0" alt="Theatre of Memories · 5" loading="lazy">
 
-            <img src="images/theatre 1 (3).JPG" data-caption="Theatre of memories" onclick="openLightbox('series1',5)">
-            <img src="images/theatre 2 (1).jfif" data-caption="Theatre of memories" onclick="openLightbox('series1',6)">
+            <img src="images/theatre 1 (3).JPG" role="button" tabindex="0" alt="Theatre of Memories · 6" loading="lazy">
+            <img src="images/theatre 2 (1).jfif" role="button" tabindex="0" alt="Theatre of Memories · 7" loading="lazy">
 
-            <img src="images/theatre 2 (1).jpg" data-caption="Theatre of memories" onclick="openLightbox('series1',7)">
+            <img src="images/theatre 2 (1).jpg" role="button" tabindex="0" alt="Theatre of Memories · 8" loading="lazy">
 
-            <img src="images/theatre (1).jpg" data-caption="Theatre of memories" onclick="openLightbox('series1',8)">
+            <img src="images/theatre (1).jpg" role="button" tabindex="0" alt="Theatre of Memories · 9" loading="lazy">
 
         </div>
          <span class="series-meta">
@@ -241,188 +249,15 @@
     <!-- ===== LIGHTBOX ===== -->
 
 
-    <div id="lightbox">
-
-        <button id="prevBtn" onclick="prevImage()">&#10094;</button>
-
-        <img id="lightbox-img">
-
-        <button id="nextBtn" onclick="nextImage()">&#10095;</button>
-
-    </div>
-    <div id="lightbox">
-
-        <button id="prevBtn" onclick="prevImage()">&#10094;</button>
-
-        <div class="lightbox-content">
-            <img id="lightbox-img">
-
-            <!-- CAPTION DI SINI -->
-            <div id="lightbox-caption"></div>
-        </div>
-
-        <button id="nextBtn" onclick="nextImage()">&#10095;</button>
-
-    </div>
-
-
-
-    <script>
-
-        const lightbox = document.getElementById("lightbox");
-        const img = document.getElementById("lightbox-img");
-        const prevBtn = document.getElementById("prevBtn");
-        const nextBtn = document.getElementById("nextBtn");
-
-        let currentSeries = [];
-        let currentCaptions = [];
-        let currentIndex = 0;
-        let startX = 0;
-        let scale = 1;
-
-        /* OPEN */
-
-        function openLightbox(seriesName, index) {
-
-            const series = document.querySelector(
-                `.series-slider[data-series="${seriesName}"]`
-            );
-
-            const imgs = [...series.querySelectorAll("img")];
-
-            currentSeries = imgs.map(i => i.src);
-            currentCaptions = imgs.map(i => i.dataset.caption);
-
-            currentIndex = index;
-
-            lightbox.style.display = "flex";
-
-            /* RESET SCALE BIAR FULL NORMAL */
-            scale = 1;
-            img.style.transform = "scale(1)";
-
-            showImage();
-        }
-
-
-
-        /* SHOW */
-
-        function showImage() {
-            img.src = currentSeries[currentIndex];
-            caption.innerText = currentCaptions[currentIndex];
-            const caption = document.getElementById("lightbox-caption");
-            caption.innerText = currentCaptions[currentIndex];
-            prevBtn.disabled = currentIndex === 0;
-            nextBtn.disabled = currentIndex === currentSeries.length - 1;
-
-        }
-
-        /* CLOSE */
-
-        lightbox.addEventListener("click", e => {
-            if (e.target === lightbox) {
-                lightbox.style.display = "none";
-            }
-        });
-
-        /* NEXT PREV */
-
-        function nextImage() {
-            if (currentIndex < currentSeries.length - 1) {
-                currentIndex++;
-                showImage();
-            }
-        }
-
-        function prevImage() {
-            if (currentIndex > 0) {
-                currentIndex--;
-                showImage();
-            }
-        }
-
-        /* SWIPE */
-
-        img.addEventListener("touchstart", e => {
-            startX = e.touches[0].clientX;
-        });
-
-        img.addEventListener("touchend", e => {
-            let diff = startX - e.changedTouches[0].clientX;
-            if (diff > 60) nextImage();
-            if (diff < -60) prevImage();
-        });
-
-        /* ZOOM */
-
-        img.addEventListener("wheel", e => {
-
-            e.preventDefault();
-
-            const zoomSpeed = 0.1;
-
-            if (e.deltaY < 0) {
-                scale += zoomSpeed;
-            } else {
-                scale -= zoomSpeed;
-            }
-
-            scale = Math.min(Math.max(scale, 0.3), 3);
-
-            img.style.transform = `scale(${scale})`;
-        });
-
-        /* SCROLL ZOOM (SMOOTH) */
-
-        img.addEventListener("wheel", e => {
-
-            e.preventDefault();
-
-            const zoomSpeed = 0.1;   // kecil = halus
-
-            if (e.deltaY < 0) {
-                scale += zoomSpeed;   // zoom in
-            } else {
-                scale -= zoomSpeed;   // zoom out
-            }
-
-            // batas aman
-            scale = Math.min(Math.max(scale, 1), 3);
-
-            img.style.transform = `scale(${scale})`;
-        });
-
-        /* KEYBOARD CONTROL */
-
-        document.addEventListener("keydown", e => {
-
-            // kalau lightbox belum terbuka → jangan ngapa-ngapain
-            if (lightbox.style.display !== "flex") return;
-
-            if (e.key === "Escape") {
-                lightbox.style.display = "none";
-            }
-
-            if (e.key === "ArrowRight") {
-                nextImage();
-            }
-
-            if (e.key === "ArrowLeft") {
-                prevImage();
-            }
-
-        });
-
-
-
-
-
-    </script>
-
-
-
-
+    <dialog class="viewer" aria-label="Artwork viewer">
+  <img alt="">
+  <div>
+    <button class="prev" aria-label="Previous artwork">‹</button>
+    <span aria-live="polite"></span>
+    <button class="next" aria-label="Next artwork">›</button>
+    <button class="close" aria-label="Close">×</button>
+  </div>
+</dialog>
+<script src="viewer.js"></script>
 </body>
-
 </html>
