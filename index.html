@@ -1,109 +1,89 @@
-<!DOCTYPE html>
-<html lang="id">
-
+<!doctype html>
+<html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <meta charset="UTF-8">
-  <title>Dias Prabu | Contemporary Batik Artist</title>
-
-  <meta name="description" content="Dias Prabu - Batik kontemporer dengan narasi budaya Indonesia">
-  <meta name="author" content="Dias Prabu">
-  <meta name="robots" content="index, follow">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <link rel="stylesheet" href="style.css">
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Dias Prabu | Contemporary Batik Artist">
-  <meta property="og:description" content="Batik kontemporer dengan narasi budaya Indonesia karya Dias Prabu">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="images/featured.jpg">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-
-  <!-- Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "VisualArtist",
-    "name": "Dias Prabu",
-    "description": "Contemporary batik artist transforming batik into storytelling paintings of Indonesian culture",
-    "artform": ["Batik", "Mural", "Painting"],
-    "url": "https://yourwebsite.com",
-    "nationality": "Indonesian"
-  }
-  </script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dias Prabu | Contemporary Batik Artist</title>
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="Dias Prabu | Contemporary Batik Artist">
+<meta property="og:image" content="https://diasprabu.online/covers/1.webp">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Dias Prabu","jobTitle":"Visual Artist","url":"https://diasprabu.online/"}
+</script>
+<meta name="description" content="Explore the batik installations, murals and works on paper of Indonesian artist Dias Prabu.">
+<link rel="canonical" href="https://diasprabu.online/">
+<link rel="stylesheet" href="portfolio.css">
 </head>
+<body class="home">
+<nav class="site-nav" aria-label="Main">
+  <a class="brand" href="index.html">Dias Prabu</a>
+  <button type="button" hidden aria-expanded="false" aria-controls="site-links">Menu</button>
+  <div id="site-links">
+    <a href="index.html#works">Works</a>
+    <a href="exhibitions.html">Exhibitions</a>
+    <a href="residencies.html">Residencies</a>
+    <a href="gallery-collaboration.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+<script src="navigation.js" defer></script>
 
-
-<body>
-
-  <!-- HERO -->
-  <section class="hero">
-    <h1>Dias Prabu</h1>
-    <p>Contemporary Batik Artist & Visual Storyteller</p>
-    <div class="hero-buttons">
-      <a href="gallery-batik.html" class="btn">Artworks</a>
-      <a href="about.html" class="btn">About the Artist</a>
+<main>
+  <section class="intro">
+    <div>
+      <span class="kicker">Yogyakarta, Indonesia</span>
+      <h1>Dias <em>Prabu</em></h1>
+      <p>Contemporary batik artist &amp; visual storyteller</p>
+      <a class="cta" href="#works">Explore works ↓</a>
     </div>
-
+    <a href="gallery-batik.html#series5">
+      <img src="covers/1.webp" alt="Dark figures and animals against gold in Flowing Lifelines" fetchpriority="high">
+      <span class="credit">Flowing Lifelines <span>View series</span></span>
+    </a>
   </section>
-
-  <!-- CATEGORIES -->
-  <section class="gallery-categories">
-
-    <a href="gallery-batik.html" class="category-card">
-      <h2>Batik Series</h2>
-      <p>Contemporary batik with cultural narratives</p>
-    </a>
-
-    <a href="gallery-mural.html" class="category-card">
-      <h2>Mural</h2>
-      <p>Public space artworks & visual storytelling</p>
-    </a>
-
-    <a href="gallery-collaboration.html" class="category-card">
-      <h2>Collaborations & Workshops</h2>
-      <p>Interdisciplinary creative projects</p>
-    </a>
-
-    <a href="gallery-paper.html" class="category-card">
-      <h2>Paper Works</h2>
-      <p>Drawings, sketches, and works on paper</p>
-    </a>
-
-  </section>
-
-
-  <!-- CONTACT -->
-  <section class="contact">
-    <h2>Professional Contact</h2>
-    <p>For collaborations, exhibitions, and inquiries</p>
-
-    <div class="buttons">
-
-      <a href="PORTFOLIO DIAS PRABU.pdf" class="btn-outline">
-        Download CV
+  <section id="works">
+    <div class="section-title"><h2>Selected Works</h2></div>
+    <div class="works">
+      <a href="gallery-batik.html">
+        <img src="covers/0.webp" loading="lazy" alt="Waiting Era after Era">
+        <h3>Waiting Era after Era</h3>
+        <small>Batik series</small>
       </a>
-      <a href="contact.html" class="btn primary">
-        Contact
+      <a href="gallery-mural.html#oyod-lalang">
+        <img class="oyod-cover" src="projects/oyod-lalang.webp" loading="lazy" alt="A golden branch grows from a cluster of human figures above blue and green streams.">
+        <h3>Oyod Lalang</h3>
+        <small>Mural · Abu Dhabi, 2026</small>
       </a>
-
-
-
+      <a href="gallery-collaboration.html">
+        <img src="covers/4.webp" loading="lazy" alt="Theatre of Memories">
+        <h3>Theatre of Memories</h3>
+        <small>Collaboration · Kultura Collectiva</small>
+      </a>
+      <a href="gallery-paper.html">
+        <img src="covers/3.webp" loading="lazy" alt="The Mother Spirit">
+        <h3>The Mother Spirit</h3>
+        <small>Works on paper</small>
+      </a>
     </div>
   </section>
-
-
-
-
+  <section id="projects" aria-labelledby="recent-title">
+    <div class="section-title"><h2 id="recent-title">Recent Projects</h2></div>
+    <a class="event" id="ifo-center" href="exhibitions.html#ifo-center">
+      <span class="kicker">Solo exhibition · 2026</span>
+      <span><strong lang="sv">Mellan de försvinnande tiderna</strong>Ifö Center Konsthall · Bromölla, Sweden</span>
+    </a>
+    <a class="event" href="gallery-mural.html#oyod-lalang">
+      <span class="kicker">Mural commission · 2026</span>
+      <span><strong lang="jv">Oyod Lalang</strong>Abu Dhabi, United Arab Emirates</span>
+    </a>
+    <a class="event" id="rai" href="residencies.html#rai">
+      <span class="kicker">Artist residency · 2025–26</span>
+      <span><strong>RAi Residency</strong>Rizq Art Initiative · Abu Dhabi, United Arab Emirates</span>
+    </a>
+  </section>
+</main>
+<footer><a href="exhibitions.html">Exhibition history</a><a href="residencies.html">Residencies</a><a href="PORTFOLIO%20DIAS%20PRABU.pdf">Portfolio &amp; CV (PDF)</a><a href="contact.html">Contact</a></footer>
 </body>
-
-
 </html>
